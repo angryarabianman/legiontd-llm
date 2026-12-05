@@ -1,0 +1,11 @@
+# чужие файлы: карты и данные игры
+*.w3x
+*.w3m
+*.mpq
+extracted/
+
+# окружение
+venv/
+.venv/
+__pycache__/
+.DS_Store
