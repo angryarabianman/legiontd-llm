@@ -1,0 +1,7609 @@
+{
+ "map": "Legion TD Mega 3.43d7",
+ "prophet": {
+  "builder": "u00T",
+  "tiers": [
+   [
+    "h010",
+    "h01P",
+    "h01C",
+    "h06J",
+    "h040",
+    "h05N",
+    "h00M",
+    "h07J",
+    "h08F",
+    "h09L",
+    "h0A8",
+    "h0BC",
+    "h0BF",
+    "h0CF",
+    "h0DX"
+   ],
+   [
+    "h012",
+    "h01T",
+    "h06K",
+    "h01E",
+    "h042",
+    "h05S",
+    "h00O",
+    "h07O",
+    "h08H",
+    "h09W",
+    "h0AE",
+    "h0BE",
+    "h0BV",
+    "h0CI",
+    "h0DW"
+   ],
+   [
+    "h014",
+    "h06M",
+    "h044",
+    "h01H",
+    "h01V",
+    "h00P",
+    "h05R",
+    "h07Q",
+    "h08N",
+    "h09N",
+    "h0AB",
+    "h0BH",
+    "h0BX",
+    "h0CO",
+    "h0DZ"
+   ],
+   [
+    "h016",
+    "h06O",
+    "h046",
+    "h01I",
+    "h01X",
+    "h00N",
+    "h05V",
+    "h07S",
+    "h09R",
+    "h08Q",
+    "h0AH",
+    "h0BJ",
+    "h0C4",
+    "h0CQ",
+    "h0E2"
+   ],
+   [
+    "h06Q",
+    "h018",
+    "h01K",
+    "h048",
+    "h00Q",
+    "h01Z",
+    "h05X",
+    "h07U",
+    "h09T",
+    "h08V",
+    "h0AL",
+    "h0BM",
+    "h0C5",
+    "h0CW",
+    "h0DQ"
+   ],
+   [
+    "h01A",
+    "h06S",
+    "h021",
+    "h05Z",
+    "h04A",
+    "h01M",
+    "h00S",
+    "h07W",
+    "h090",
+    "h0A3",
+    "h0AR",
+    "h0BO",
+    "h0C9",
+    "h0D0",
+    "h0E0"
+   ]
+  ]
+ },
+ "units": {
+  "h010": {
+   "name": "Gnoll Warrior",
+   "gold": 10,
+   "lumber": 0,
+   "food": 1,
+   "hp": 60,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    6,
+    8
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 14,
+   "flying": false,
+   "abilities": {
+    "A026": "Gnoll Poison",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h011"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h010",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 10
+  },
+  "h011": {
+   "name": "Gnoll Savage",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 430,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    34,
+    38
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 15,
+   "flying": false,
+   "abilities": {
+    "A027": "Deadly Poison",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h010",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 90
+  },
+  "h01P": {
+   "name": "Bone Warrior",
+   "gold": 15,
+   "lumber": 0,
+   "food": 1,
+   "hp": 70,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    4,
+    5
+   ],
+   "cooldown": 0.6,
+   "range": 90,
+   "speed": 39,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A02K": "Frenzy (shadow)"
+   },
+   "upgrades": [
+    "h01Q",
+    "h01R",
+    "h01S"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h01P",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 15
+  },
+  "h01Q": {
+   "name": "Skeletor",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 485,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    34,
+    40
+   ],
+   "cooldown": 0.9,
+   "range": 90,
+   "speed": 40,
+   "flying": false,
+   "abilities": {
+    "A0CS": "Undead Army",
+    "A02K": "Frenzy (shadow)",
+    "A02W": "Killing Spree",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h01P",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 105
+  },
+  "h01R": {
+   "name": "Fire Archer",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 275,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    12,
+    14
+   ],
+   "cooldown": 0.4,
+   "range": 575,
+   "speed": 41,
+   "flying": false,
+   "abilities": {
+    "A02K": "Frenzy (shadow)",
+    "A00W": "Flaming Arrows",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h01P",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 105
+  },
+  "h01S": {
+   "name": "Dark Mage",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 375,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    27,
+    31
+   ],
+   "cooldown": 1,
+   "range": 350,
+   "speed": 42,
+   "flying": false,
+   "abilities": {
+    "A02K": "Frenzy (shadow)",
+    "A033": "Mindwarp",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h01P",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 105
+  },
+  "h01C": {
+   "name": "Ent",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 115,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    11,
+    13
+   ],
+   "cooldown": 1.4,
+   "range": 90,
+   "speed": 26,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01D"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h01C",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 20
+  },
+  "h01D": {
+   "name": "Guardian",
+   "gold": 95,
+   "lumber": 0,
+   "food": 1,
+   "hp": 665,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    53,
+    64
+   ],
+   "cooldown": 1.4,
+   "range": 90,
+   "speed": 27,
+   "flying": false,
+   "abilities": {
+    "A06C": "Entangle",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h01C",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 115
+  },
+  "h06J": {
+   "name": "Goblin Scientist",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 95,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "siege",
+   "damage": [
+    10,
+    11
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 79,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h078"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h06J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 20
+  },
+  "h078": {
+   "name": "Dwarven Engineer",
+   "gold": 50,
+   "lumber": 0,
+   "food": 1,
+   "hp": 265,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "siege",
+   "damage": [
+    21,
+    27
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 80,
+   "flying": false,
+   "abilities": {
+    "A069": "Mortar",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h06I"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h06J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 70
+  },
+  "h06I": {
+   "name": "Mutant",
+   "gold": 300,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1600,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    209,
+    220
+   ],
+   "cooldown": 1.3,
+   "range": 400,
+   "speed": 81,
+   "flying": false,
+   "abilities": {
+    "A053": "Inject Steroids",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h06J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 370
+  },
+  "h040": {
+   "name": "Proton",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 100,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    13,
+    13
+   ],
+   "cooldown": 1.25,
+   "range": 250,
+   "speed": 53,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h041"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h040",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 20
+  },
+  "h041": {
+   "name": "Adept",
+   "gold": 140,
+   "lumber": 0,
+   "food": 1,
+   "hp": 560,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    100,
+    100
+   ],
+   "cooldown": 1.35,
+   "range": 250,
+   "speed": 54,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h040",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 160
+  },
+  "h05N": {
+   "name": "Specter",
+   "gold": 25,
+   "lumber": 0,
+   "food": 1,
+   "hp": 75,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    4,
+    5
+   ],
+   "cooldown": 0.33,
+   "range": 500,
+   "speed": 65,
+   "flying": false,
+   "abilities": {
+    "A044": "Phase Out",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h05O"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h05N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 25
+  },
+  "h05O": {
+   "name": "Wraith",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 230,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    14,
+    20
+   ],
+   "cooldown": 0.33,
+   "range": 600,
+   "speed": 66,
+   "flying": false,
+   "abilities": {
+    "A045": "Disturb",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h05P"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h05N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 115
+  },
+  "h05P": {
+   "name": "Mercurial",
+   "gold": 150,
+   "lumber": 0,
+   "food": 2,
+   "hp": 440,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    35,
+    40
+   ],
+   "cooldown": 0.33,
+   "range": 650,
+   "speed": 67,
+   "flying": false,
+   "abilities": {
+    "A046": "Traumatize",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h05N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 265
+  },
+  "h00M": {
+   "name": "Peewee",
+   "gold": 25,
+   "lumber": 0,
+   "food": 1,
+   "hp": 130,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    17,
+    19
+   ],
+   "cooldown": 1.5,
+   "range": 90,
+   "speed": 1,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h00T"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h00M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 25
+  },
+  "h00T": {
+   "name": "Veteran",
+   "gold": 125,
+   "lumber": 0,
+   "food": 1,
+   "hp": 700,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    83,
+    94
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 2,
+   "flying": false,
+   "abilities": {
+    "A0CR": "Obstinacy",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h00M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 150
+  },
+  "h07J": {
+   "name": "Hatchling",
+   "gold": 10,
+   "lumber": 0,
+   "food": 1,
+   "hp": 55,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    9,
+    10
+   ],
+   "cooldown": 1.7,
+   "range": 90,
+   "speed": 93,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07L"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h07J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 10
+  },
+  "h07L": {
+   "name": "Swamprunner",
+   "gold": 50,
+   "lumber": 0,
+   "food": 1,
+   "hp": 280,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    24,
+    30
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 94,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07N",
+    "h07M"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h07J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 60
+  },
+  "h07N": {
+   "name": "Fangtooth",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 660,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    51,
+    57
+   ],
+   "cooldown": 0.8,
+   "range": 90,
+   "speed": 96,
+   "flying": false,
+   "abilities": {
+    "A06O": "Feast",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h07J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 150
+  },
+  "h07M": {
+   "name": "Defiler",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 690,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "chaos",
+   "damage": [
+    65,
+    69
+   ],
+   "cooldown": 1.1,
+   "range": 90,
+   "speed": 95,
+   "flying": false,
+   "abilities": {
+    "A06N": "A06N",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h07J",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 150
+  },
+  "h08F": {
+   "name": "Colt",
+   "gold": 15,
+   "lumber": 0,
+   "food": 1,
+   "hp": 90,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    10,
+    12
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 107,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h08I"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h08F",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 15
+  },
+  "h08I": {
+   "name": "Rider",
+   "gold": 100,
+   "lumber": 0,
+   "food": 1,
+   "hp": 400,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "pierce",
+   "damage": [
+    63,
+    67
+   ],
+   "cooldown": 1,
+   "range": 250,
+   "speed": 108,
+   "flying": false,
+   "abilities": {
+    "A0DS": "Initiative",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h08F",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 115
+  },
+  "h09L": {
+   "name": "Peasant",
+   "gold": 15,
+   "lumber": 0,
+   "food": 1,
+   "hp": 75,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    6,
+    9
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 124,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h09H"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h09L",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 15
+  },
+  "h09H": {
+   "name": "Militia",
+   "gold": 95,
+   "lumber": 0,
+   "food": 1,
+   "hp": 555,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    52,
+    56
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 125,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h09L",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 110
+  },
+  "h0A8": {
+   "name": "Small Land Mine",
+   "gold": 20,
+   "lumber": 0,
+   "food": 0,
+   "hp": 20,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "unknown",
+   "damage": [
+    1,
+    1
+   ],
+   "cooldown": 0,
+   "range": 0,
+   "speed": 136,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A08H": "Kaboom!"
+   },
+   "upgrades": [
+    "h0AT"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0A8",
+   "build_seconds": 2,
+   "attach": false,
+   "value": 20
+  },
+  "h0AT": {
+   "name": "Medium Land Mine",
+   "gold": 50,
+   "lumber": 0,
+   "food": 1,
+   "hp": 50,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "unknown",
+   "damage": [
+    1,
+    1
+   ],
+   "cooldown": 0,
+   "range": 0,
+   "speed": 137,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A08G": "Kaboom!"
+   },
+   "upgrades": [
+    "h0AU"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0A8",
+   "build_seconds": 2,
+   "attach": false,
+   "value": 70
+  },
+  "h0AU": {
+   "name": "Ultra Land Mine",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 90,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "unknown",
+   "damage": [
+    1,
+    1
+   ],
+   "cooldown": 0,
+   "range": 0,
+   "speed": 138,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A08I": "Kaboom!"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0A8",
+   "build_seconds": 2,
+   "attach": false,
+   "value": 160
+  },
+  "h0BC": {
+   "name": "Tuskarr",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 95,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    16,
+    17
+   ],
+   "cooldown": 1.4,
+   "range": 100,
+   "speed": 149,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BD"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0BC",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 20
+  },
+  "h0BD": {
+   "name": "Tuskarr Spearman",
+   "gold": 70,
+   "lumber": 0,
+   "food": 1,
+   "hp": 280,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    16,
+    17
+   ],
+   "cooldown": 0.55,
+   "range": 350,
+   "speed": 150,
+   "flying": false,
+   "abilities": {
+    "A08V": "Ice Spear",
+    "A090": "A090",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0BC",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 90
+  },
+  "h0BF": {
+   "name": "Orc Warrior",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 100,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    10,
+    10
+   ],
+   "cooldown": 1,
+   "range": 100,
+   "speed": 161,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BS"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0BF",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 20
+  },
+  "h0BS": {
+   "name": "Blood Orc Warrior",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 500,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    50,
+    50
+   ],
+   "cooldown": 1,
+   "range": 100,
+   "speed": 162,
+   "flying": false,
+   "abilities": {
+    "A0AP": "Frenzy (orc)",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BU"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0BF",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 100
+  },
+  "h0BU": {
+   "name": "Wolverine",
+   "gold": 150,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1050,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "chaos",
+   "damage": [
+    54,
+    66
+   ],
+   "cooldown": 0.6,
+   "range": 120,
+   "speed": 163,
+   "flying": false,
+   "abilities": {
+    "A0A7": "Finishing Blow!",
+    "A0A8": "Berserk",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0BF",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 250
+  },
+  "h0CF": {
+   "name": "Acolyte",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 100,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    8,
+    9
+   ],
+   "cooldown": 0.8,
+   "range": 350,
+   "speed": 174,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0CH"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0CF",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 20
+  },
+  "h0CH": {
+   "name": "Revenant",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 380,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    28,
+    32
+   ],
+   "cooldown": 0.6,
+   "range": 350,
+   "speed": 175,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0CF",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 100
+  },
+  "h0DX": {
+   "name": "Parasite",
+   "gold": 20,
+   "lumber": 0,
+   "food": 1,
+   "hp": 220,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    62,
+    72
+   ],
+   "cooldown": 1,
+   "range": 100,
+   "speed": 197,
+   "flying": false,
+   "abilities": {
+    "A0D0": "Infection"
+   },
+   "upgrades": [
+    "h0DU"
+   ],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0DX",
+   "build_seconds": 5,
+   "attach": true,
+   "value": 20
+  },
+  "h0DU": {
+   "name": "Rotten Tree",
+   "gold": 140,
+   "lumber": 0,
+   "food": 2,
+   "hp": 735,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    62,
+    72
+   ],
+   "cooldown": 1,
+   "range": 100,
+   "speed": 188,
+   "flying": false,
+   "abilities": {
+    "A0DD": "Rotten Root",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 1,
+   "base": "h0DX",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h012": {
+   "name": "Ogre Basher",
+   "gold": 30,
+   "lumber": 0,
+   "food": 1,
+   "hp": 175,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    11,
+    13
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 16,
+   "flying": false,
+   "abilities": {
+    "A00D": "Club Smash",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h013"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h012",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 30
+  },
+  "h013": {
+   "name": "Ogre Pulverizer",
+   "gold": 105,
+   "lumber": 0,
+   "food": 1,
+   "hp": 630,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    41,
+    61
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 17,
+   "flying": false,
+   "abilities": {
+    "A00E": "Knock Out",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h012",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 135
+  },
+  "h01T": {
+   "name": "Carrion Spitter",
+   "gold": 35,
+   "lumber": 0,
+   "food": 1,
+   "hp": 115,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    12,
+    17
+   ],
+   "cooldown": 0.75,
+   "range": 500,
+   "speed": 43,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01U"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h01T",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 35
+  },
+  "h01U": {
+   "name": "Nightcrawler",
+   "gold": 110,
+   "lumber": 0,
+   "food": 1,
+   "hp": 425,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    28,
+    34
+   ],
+   "cooldown": 0.45,
+   "range": 500,
+   "speed": 44,
+   "flying": false,
+   "abilities": {
+    "A04Z": "Sticky Webs",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h01T",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 145
+  },
+  "h06K": {
+   "name": "Servant",
+   "gold": 40,
+   "lumber": 0,
+   "food": 1,
+   "hp": 215,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    25,
+    35
+   ],
+   "cooldown": 1.5,
+   "range": 90,
+   "speed": 83,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h06L"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h06K",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 40
+  },
+  "h06L": {
+   "name": "Slavemaster",
+   "gold": 120,
+   "lumber": 0,
+   "food": 1,
+   "hp": 785,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    65,
+    75
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 84,
+   "flying": false,
+   "abilities": {
+    "A055": "Slave Trade",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h06K",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 160
+  },
+  "h01E": {
+   "name": "Ranger",
+   "gold": 40,
+   "lumber": 0,
+   "food": 1,
+   "hp": 110,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    15,
+    18
+   ],
+   "cooldown": 0.9,
+   "range": 750,
+   "speed": 28,
+   "flying": false,
+   "abilities": {
+    "A00K": "Vulture Eye",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01F"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h01E",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 40
+  },
+  "h01F": {
+   "name": "Meliai",
+   "gold": 115,
+   "lumber": 0,
+   "food": 1,
+   "hp": 335,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    40,
+    43
+   ],
+   "cooldown": 0.9,
+   "range": 750,
+   "speed": 29,
+   "flying": false,
+   "abilities": {
+    "A05W": "Mark Target",
+    "A00L": "Precision",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h01E",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 155
+  },
+  "h042": {
+   "name": "Aqua Spirit",
+   "gold": 50,
+   "lumber": 0,
+   "food": 1,
+   "hp": 200,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    13,
+    18
+   ],
+   "cooldown": 0.8,
+   "range": 375,
+   "speed": 55,
+   "flying": false,
+   "abilities": {
+    "A01D": "Water Splash",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h043"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h042",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 50
+  },
+  "h043": {
+   "name": "Oceanus",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 575,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    49,
+    54
+   ],
+   "cooldown": 0.9,
+   "range": 375,
+   "speed": 56,
+   "flying": false,
+   "abilities": {
+    "A01E": "Deluge",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h042",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h05S": {
+   "name": "Wanderer",
+   "gold": 50,
+   "lumber": 0,
+   "food": 1,
+   "hp": 285,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    16,
+    20
+   ],
+   "cooldown": 0.9,
+   "range": 90,
+   "speed": 68,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h062",
+    "h05T"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h05S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 50
+  },
+  "h062": {
+   "name": "Soul of Hero",
+   "gold": 120,
+   "lumber": 0,
+   "food": 1,
+   "hp": 825,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    48,
+    52
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 69,
+   "flying": false,
+   "abilities": {
+    "A001": "A001",
+    "A0DW": "A0DW",
+    "A008": "Sell",
+    "A0DU": "Attack",
+    "A000": "Defend"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h05S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 170
+  },
+  "h05T": {
+   "name": "Soul of Villain",
+   "gold": 120,
+   "lumber": 0,
+   "food": 1,
+   "hp": 530,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    74,
+    80
+   ],
+   "cooldown": 1.2,
+   "range": 400,
+   "speed": 70,
+   "flying": false,
+   "abilities": {
+    "A047": "A047",
+    "A008": "Sell",
+    "A04L": "Violate"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h05S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 170
+  },
+  "h00O": {
+   "name": "Infantry",
+   "gold": 60,
+   "lumber": 0,
+   "food": 1,
+   "hp": 160,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    16,
+    20
+   ],
+   "cooldown": 0.6,
+   "range": 600,
+   "speed": 3,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h00X",
+    "h00Y"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h00O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 60
+  },
+  "h00X": {
+   "name": "Zeus",
+   "gold": 155,
+   "lumber": 0,
+   "food": 2,
+   "hp": 450,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    16,
+    18
+   ],
+   "cooldown": 0.25,
+   "range": 800,
+   "speed": 5,
+   "flying": false,
+   "abilities": {
+    "A05R": "Power Surge",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h00O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 215
+  },
+  "h00Y": {
+   "name": "Pyro",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1005,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "chaos",
+   "damage": [
+    48,
+    52
+   ],
+   "cooldown": 0.5,
+   "range": 225,
+   "speed": 4,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h00O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 230
+  },
+  "h07O": {
+   "name": "Egg Sack",
+   "gold": 50,
+   "lumber": 0,
+   "food": 1,
+   "hp": 260,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "magic",
+   "damage": [
+    16,
+    18
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 97,
+   "flying": false,
+   "abilities": {
+    "A06P": "Withdraw",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07P"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h07O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 50
+  },
+  "h07P": {
+   "name": "Sky Dragon",
+   "gold": 120,
+   "lumber": 0,
+   "food": 1,
+   "hp": 635,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    62,
+    72
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 98,
+   "flying": false,
+   "abilities": {
+    "A06Q": "Brawl",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h07O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 170
+  },
+  "h08H": {
+   "name": "Novice",
+   "gold": 40,
+   "lumber": 0,
+   "food": 1,
+   "hp": 210,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    18,
+    20
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 109,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h08L"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h08H",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 40
+  },
+  "h08L": {
+   "name": "Crusader",
+   "gold": 110,
+   "lumber": 0,
+   "food": 1,
+   "hp": 770,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    52,
+    60
+   ],
+   "cooldown": 0.8,
+   "range": 90,
+   "speed": 110,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h08H",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 150
+  },
+  "h09W": {
+   "name": "Archer",
+   "gold": 55,
+   "lumber": 0,
+   "food": 1,
+   "hp": 180,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    12,
+    13
+   ],
+   "cooldown": 0.5,
+   "range": 600,
+   "speed": 126,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h09M"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h09W",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 55
+  },
+  "h09M": {
+   "name": "Elite Archer",
+   "gold": 155,
+   "lumber": 0,
+   "food": 2,
+   "hp": 650,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    13,
+    13
+   ],
+   "cooldown": 0.55,
+   "range": 575,
+   "speed": 127,
+   "flying": false,
+   "abilities": {
+    "A07M": "Multishot",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h09W",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 210
+  },
+  "h0AE": {
+   "name": "Geomancer",
+   "gold": 40,
+   "lumber": 0,
+   "food": 1,
+   "hp": 200,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    15,
+    17
+   ],
+   "cooldown": 0.8,
+   "range": 100,
+   "speed": 139,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0AF"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0AE",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 40
+  },
+  "h0AF": {
+   "name": "Clockwreck",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 770,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "normal",
+   "damage": [
+    76,
+    84
+   ],
+   "cooldown": 1,
+   "range": 100,
+   "speed": 140,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A0DK": "Self Repair"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0AE",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 170
+  },
+  "h0BE": {
+   "name": "Frost Wolf",
+   "gold": 45,
+   "lumber": 0,
+   "food": 1,
+   "hp": 200,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    21,
+    22
+   ],
+   "cooldown": 1.5,
+   "range": 100,
+   "speed": 151,
+   "flying": false,
+   "abilities": {
+    "A09A": "Bleeding",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BG"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0BE",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 45
+  },
+  "h0BG": {
+   "name": "Pandaren",
+   "gold": 135,
+   "lumber": 0,
+   "food": 2,
+   "hp": 800,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    49,
+    52
+   ],
+   "cooldown": 0.9,
+   "range": 100,
+   "speed": 152,
+   "flying": false,
+   "abilities": {
+    "A099": "Frost Nova",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0BE",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h0BV": {
+   "name": "Orc Warlock",
+   "gold": 60,
+   "lumber": 0,
+   "food": 1,
+   "hp": 260,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    42,
+    46
+   ],
+   "cooldown": 1.5,
+   "range": 350,
+   "speed": 164,
+   "flying": false,
+   "abilities": {
+    "A019": "Cripple",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BW"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0BV",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 60
+  },
+  "h0BW": {
+   "name": "Blood Orc Warlock",
+   "gold": 120,
+   "lumber": 0,
+   "food": 1,
+   "hp": 660,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    116,
+    124
+   ],
+   "cooldown": 1.5,
+   "range": 350,
+   "speed": 165,
+   "flying": false,
+   "abilities": {
+    "A0AD": "Corruption",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0BV",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h0CI": {
+   "name": "Ghoul",
+   "gold": 60,
+   "lumber": 0,
+   "food": 1,
+   "hp": 290,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    24,
+    30
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 176,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0CK"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0CI",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 60
+  },
+  "h0CK": {
+   "name": "Frenzy Ghoul",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 660,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "chaos",
+   "damage": [
+    51,
+    53
+   ],
+   "cooldown": 0.8,
+   "range": 100,
+   "speed": 177,
+   "flying": false,
+   "abilities": {
+    "A0B9": "Life Steal",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0CI",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 150
+  },
+  "h0DW": {
+   "name": "Corrupted Ent",
+   "gold": 40,
+   "lumber": 0,
+   "food": 1,
+   "hp": 220,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    21,
+    23
+   ],
+   "cooldown": 1,
+   "range": 100,
+   "speed": 187,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DU"
+   ],
+   "kind": "fighter",
+   "tier": 2,
+   "base": "h0DW",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 40
+  },
+  "h014": {
+   "name": "Harpy",
+   "gold": 70,
+   "lumber": 0,
+   "food": 1,
+   "hp": 325,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    25,
+    28
+   ],
+   "cooldown": 1.1,
+   "range": 300,
+   "speed": 18,
+   "flying": false,
+   "abilities": {
+    "A00F": "Envenom",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h015"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h014",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 70
+  },
+  "h015": {
+   "name": "Medusa",
+   "gold": 125,
+   "lumber": 0,
+   "food": 1,
+   "hp": 820,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    56,
+    63
+   ],
+   "cooldown": 1,
+   "range": 300,
+   "speed": 19,
+   "flying": false,
+   "abilities": {
+    "A00G": "Enchanted Poison",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h014",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 195
+  },
+  "h06M": {
+   "name": "Tribesman",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 385,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    26,
+    35
+   ],
+   "cooldown": 0.8,
+   "range": 325,
+   "speed": 85,
+   "flying": false,
+   "abilities": {
+    "A056": "Throw Net",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h06N"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h06M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 80
+  },
+  "h06N": {
+   "name": "Alpha Male",
+   "gold": 140,
+   "lumber": 0,
+   "food": 2,
+   "hp": 900,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    56,
+    67
+   ],
+   "cooldown": 0.8,
+   "range": 325,
+   "speed": 86,
+   "flying": false,
+   "abilities": {
+    "A056": "Throw Net",
+    "A057": "Fury",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h06M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 220
+  },
+  "h044": {
+   "name": "Watcher",
+   "gold": 70,
+   "lumber": 0,
+   "food": 1,
+   "hp": 335,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    36,
+    42
+   ],
+   "cooldown": 0.9,
+   "range": 300,
+   "speed": 57,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h045"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h044",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 70
+  },
+  "h045": {
+   "name": "Violet",
+   "gold": 140,
+   "lumber": 0,
+   "food": 2,
+   "hp": 850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    51,
+    61
+   ],
+   "cooldown": 0.8,
+   "range": 300,
+   "speed": 58,
+   "flying": false,
+   "abilities": {
+    "A01J": "Blue Wind",
+    "A05I": "Blue Wind",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h044",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 210
+  },
+  "h01H": {
+   "name": "Sprite",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 360,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    22,
+    27
+   ],
+   "cooldown": 0.66,
+   "range": 300,
+   "speed": 30,
+   "flying": false,
+   "abilities": {
+    "A00M": "Faerie Luck",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01G"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h01H",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 80
+  },
+  "h01G": {
+   "name": "Thunderbird",
+   "gold": 155,
+   "lumber": 0,
+   "food": 2,
+   "hp": 955,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "magic",
+   "damage": [
+    120,
+    132
+   ],
+   "cooldown": 2,
+   "range": 300,
+   "speed": 31,
+   "flying": false,
+   "abilities": {
+    "A03U": "Aftershock",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h01H",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 235
+  },
+  "h01V": {
+   "name": "Gateguard",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 375,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    24,
+    37
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 45,
+   "flying": false,
+   "abilities": {
+    "A02M": "Conjure Fiend",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01W"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h01V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 90
+  },
+  "h01W": {
+   "name": "Harbinger",
+   "gold": 150,
+   "lumber": 0,
+   "food": 2,
+   "hp": 835,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    72,
+    96
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 46,
+   "flying": false,
+   "abilities": {
+    "A02N": "Conjure Fanatic",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h01V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 240
+  },
+  "h00P": {
+   "name": "Captain",
+   "gold": 110,
+   "lumber": 0,
+   "food": 1,
+   "hp": 585,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    60,
+    72
+   ],
+   "cooldown": 1.5,
+   "range": 90,
+   "speed": 6,
+   "flying": false,
+   "abilities": {
+    "A02X": "Leadership",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h00Z"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h00P",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 110
+  },
+  "h00Z": {
+   "name": "Admiral",
+   "gold": 190,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1235,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    153,
+    173
+   ],
+   "cooldown": 1.7,
+   "range": 90,
+   "speed": 7,
+   "flying": false,
+   "abilities": {
+    "A031": "Superiority",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h00P",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h05R": {
+   "name": "Phantom",
+   "gold": 125,
+   "lumber": 0,
+   "food": 1,
+   "hp": 475,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    0,
+    0
+   ],
+   "cooldown": 1.6,
+   "range": 250,
+   "speed": 71,
+   "flying": false,
+   "abilities": {
+    "A04T": "Silent Scream",
+    "A048": "Silent Scream",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h05U"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h05R",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 125
+  },
+  "h05U": {
+   "name": "Hell Raiser",
+   "gold": 130,
+   "lumber": 0,
+   "food": 2,
+   "hp": 580,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    0,
+    0
+   ],
+   "cooldown": 1.25,
+   "range": 250,
+   "speed": 72,
+   "flying": false,
+   "abilities": {
+    "A04U": "Cacophony",
+    "A04A": "Cacophony",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h05R",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 255
+  },
+  "h07Q": {
+   "name": "Bottom Feeder",
+   "gold": 85,
+   "lumber": 0,
+   "food": 1,
+   "hp": 400,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    41,
+    46
+   ],
+   "cooldown": 1.2,
+   "range": 180,
+   "speed": 99,
+   "flying": false,
+   "abilities": {
+    "A06R": "Delicacy",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07R"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h07Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 85
+  },
+  "h07R": {
+   "name": "King Claw",
+   "gold": 140,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1000,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    102,
+    118
+   ],
+   "cooldown": 1.2,
+   "range": 180,
+   "speed": 100,
+   "flying": false,
+   "abilities": {
+    "A06R": "Delicacy",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h07Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 225
+  },
+  "h08N": {
+   "name": "Sentry",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 350,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    16,
+    24
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 111,
+   "flying": false,
+   "abilities": {
+    "A07I": "Magic Missile",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h08P"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h08N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 80
+  },
+  "h08P": {
+   "name": "Nightsaber",
+   "gold": 160,
+   "lumber": 0,
+   "food": 2,
+   "hp": 850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    50,
+    54
+   ],
+   "cooldown": 0.8,
+   "range": 400,
+   "speed": 112,
+   "flying": false,
+   "abilities": {
+    "Amgl": "Moon Glaive",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h08N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 240
+  },
+  "h09N": {
+   "name": "Footman",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 385,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    55,
+    59
+   ],
+   "cooldown": 1.4,
+   "range": 100,
+   "speed": 128,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h09O"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h09N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 80
+  },
+  "h09O": {
+   "name": "Guard",
+   "gold": 160,
+   "lumber": 0,
+   "food": 1,
+   "hp": 1150,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    60,
+    66
+   ],
+   "cooldown": 0.6,
+   "range": 100,
+   "speed": 129,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A07N": "Defend"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h09N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 240
+  },
+  "h0AB": {
+   "name": "Machine Turret",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 380,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    23,
+    27
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 141,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A08B": "Burst Shot"
+   },
+   "upgrades": [
+    "h0AA"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0AB",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 90
+  },
+  "h0AA": {
+   "name": "Machine Robot",
+   "gold": 160,
+   "lumber": 0,
+   "food": 2,
+   "hp": 900,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    62,
+    68
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 142,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A08B": "Burst Shot"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0AB",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 250
+  },
+  "h0BH": {
+   "name": "Ice Troll",
+   "gold": 80,
+   "lumber": 0,
+   "food": 1,
+   "hp": 335,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    36,
+    37
+   ],
+   "cooldown": 0.9,
+   "range": 300,
+   "speed": 153,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A09X": "Frost Shield"
+   },
+   "upgrades": [
+    "h0BI"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0BH",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 80
+  },
+  "h0BI": {
+   "name": "Ice Troll Shaman",
+   "gold": 150,
+   "lumber": 0,
+   "food": 2,
+   "hp": 850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    51,
+    53
+   ],
+   "cooldown": 0.5,
+   "range": 300,
+   "speed": 154,
+   "flying": false,
+   "abilities": {
+    "A08W": "Cold Attack",
+    "A008": "Sell",
+    "A0AQ": "Ice Shield"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0BH",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 230
+  },
+  "h0BX": {
+   "name": "Raider",
+   "gold": 90,
+   "lumber": 0,
+   "food": 1,
+   "hp": 350,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    24,
+    37
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 166,
+   "flying": false,
+   "abilities": {
+    "A0A2": "Summon Wolf",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0C0"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0BX",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 90
+  },
+  "h0C0": {
+   "name": "Blood Raider",
+   "gold": 150,
+   "lumber": 0,
+   "food": 2,
+   "hp": 740,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    72,
+    96
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 167,
+   "flying": false,
+   "abilities": {
+    "A0A3": "Summon Blood Wolf",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0BX",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 240
+  },
+  "h0CO": {
+   "name": "Meat Wagon",
+   "gold": 70,
+   "lumber": 0,
+   "food": 1,
+   "hp": 265,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    31,
+    37
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 178,
+   "flying": false,
+   "abilities": {
+    "A0B6": "Small Splash",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0CP"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0CO",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 70
+  },
+  "h0CP": {
+   "name": "War Machine",
+   "gold": 140,
+   "lumber": 0,
+   "food": 2,
+   "hp": 600,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    92,
+    106
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 179,
+   "flying": false,
+   "abilities": {
+    "A0B7": "Small Splash",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0CO",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 210
+  },
+  "h0DZ": {
+   "name": "Malformation",
+   "gold": 95,
+   "lumber": 0,
+   "food": 1,
+   "hp": 560,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    42,
+    45
+   ],
+   "cooldown": 1.1,
+   "range": 90,
+   "speed": 189,
+   "flying": false,
+   "abilities": {
+    "A0DA": "Abscess",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DT"
+   ],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0DZ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 95
+  },
+  "h0DT": {
+   "name": "Abnormality",
+   "gold": 195,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1235,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    87,
+    97
+   ],
+   "cooldown": 0.85,
+   "range": 80,
+   "speed": 190,
+   "flying": false,
+   "abilities": {
+    "A0D1": "Venom Sac",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 3,
+   "base": "h0DZ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 290
+  },
+  "h016": {
+   "name": "Troll Fighter",
+   "gold": 105,
+   "lumber": 0,
+   "food": 1,
+   "hp": 470,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    63,
+    73
+   ],
+   "cooldown": 1.5,
+   "range": 425,
+   "speed": 20,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h017"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h016",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 105
+  },
+  "h017": {
+   "name": "Troll Champion",
+   "gold": 145,
+   "lumber": 0,
+   "food": 2,
+   "hp": 810,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    105,
+    117
+   ],
+   "cooldown": 1.5,
+   "range": 475,
+   "speed": 21,
+   "flying": false,
+   "abilities": {
+    "S002": "Adrenaline Rush",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h016",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 250
+  },
+  "h06O": {
+   "name": "Medicine Man",
+   "gold": 110,
+   "lumber": 0,
+   "food": 1,
+   "hp": 450,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    39,
+    55
+   ],
+   "cooldown": 1.4,
+   "range": 500,
+   "speed": 87,
+   "flying": false,
+   "abilities": {
+    "A059": "Mend",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h06P"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h06O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 110
+  },
+  "h06P": {
+   "name": "Oracle",
+   "gold": 160,
+   "lumber": 0,
+   "food": 2,
+   "hp": 935,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    87,
+    109
+   ],
+   "cooldown": 1.4,
+   "range": 500,
+   "speed": 88,
+   "flying": false,
+   "abilities": {
+    "A05B": "Guardian Spirit",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h06O",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 270
+  },
+  "h046": {
+   "name": "Mudman",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 735,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    75,
+    81
+   ],
+   "cooldown": 1.35,
+   "range": 90,
+   "speed": 59,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h047"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h046",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h047": {
+   "name": "Golem",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1580,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    166,
+    180
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 60,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h046",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h01I": {
+   "name": "Tree of Travel",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 750,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    74,
+    82
+   ],
+   "cooldown": 1.5,
+   "range": 180,
+   "speed": 32,
+   "flying": false,
+   "abilities": {
+    "A032": "Helping Hand",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01J"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h01I",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h01J": {
+   "name": "Tree of Time",
+   "gold": 165,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1395,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    138,
+    144
+   ],
+   "cooldown": 1.5,
+   "range": 180,
+   "speed": 33,
+   "flying": false,
+   "abilities": {
+    "A066": "Tree of Time",
+    "A064": "Chrono Trigger",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h01I",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 295
+  },
+  "h01X": {
+   "name": "Overseer",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 625,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    64,
+    76
+   ],
+   "cooldown": 1.5,
+   "range": 225,
+   "speed": 47,
+   "flying": false,
+   "abilities": {
+    "A02Y": "Blood Thirst",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01Y"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h01X",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h01Y": {
+   "name": "Keeper of Souls",
+   "gold": 165,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1080,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    120,
+    132
+   ],
+   "cooldown": 1.4,
+   "range": 225,
+   "speed": 48,
+   "flying": false,
+   "abilities": {
+    "A030": "Sound of Madness",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h01X",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 295
+  },
+  "h00N": {
+   "name": "Tempest",
+   "gold": 140,
+   "lumber": 0,
+   "food": 1,
+   "hp": 600,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    30,
+    44
+   ],
+   "cooldown": 0.6,
+   "range": 250,
+   "speed": 8,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h00U"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h00N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 140
+  },
+  "h00U": {
+   "name": "Leviathan",
+   "gold": 265,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1440,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    263,
+    305
+   ],
+   "cooldown": 1.9,
+   "range": 275,
+   "speed": 9,
+   "flying": false,
+   "abilities": {
+    "A03W": "Overkill",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h00N",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 405
+  },
+  "h05V": {
+   "name": "Outcast",
+   "gold": 200,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1040,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    73,
+    80
+   ],
+   "cooldown": 0.85,
+   "range": 90,
+   "speed": 73,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h05W"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h05V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 200
+  },
+  "h05W": {
+   "name": "Forsaken One",
+   "gold": 210,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1785,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    105,
+    119
+   ],
+   "cooldown": 0.75,
+   "range": 90,
+   "speed": 74,
+   "flying": false,
+   "abilities": {
+    "A04Q": "Forsaken One SFX",
+    "A04C": "Insanity",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h05V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 410
+  },
+  "h07S": {
+   "name": "Mermaid",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 505,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    43,
+    54
+   ],
+   "cooldown": 1.1,
+   "range": 500,
+   "speed": 101,
+   "flying": false,
+   "abilities": {
+    "A06S": "Sphere",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07T"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h07S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h07T": {
+   "name": "Highborne",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 930,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    90,
+    101
+   ],
+   "cooldown": 1.1,
+   "range": 500,
+   "speed": 102,
+   "flying": false,
+   "abilities": {
+    "A07Y": "Sphere",
+    "A06W": "Storm Geyser",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h07S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h09R": {
+   "name": "Priest",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 420,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    53,
+    63
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 130,
+   "flying": false,
+   "abilities": {
+    "A07P": "Heal",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h09S"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h09R",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h09S": {
+   "name": "High Priest",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 840,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    118,
+    136
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 131,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A07O": "Greater Heal"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h09R",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h08Q": {
+   "name": "Prisoner",
+   "gold": 125,
+   "lumber": 0,
+   "food": 1,
+   "hp": 550,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "chaos",
+   "damage": [
+    41,
+    47
+   ],
+   "cooldown": 0.8,
+   "range": 300,
+   "speed": 113,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h08S"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h08Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 125
+  },
+  "h08S": {
+   "name": "Maverick",
+   "gold": 170,
+   "lumber": 0,
+   "food": 3,
+   "hp": 920,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    95,
+    101
+   ],
+   "cooldown": 1,
+   "range": 300,
+   "speed": 114,
+   "flying": false,
+   "abilities": {
+    "A08M": "Mirage",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h08Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 295
+  },
+  "h0AH": {
+   "name": "Flying Machine",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 600,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    50,
+    60
+   ],
+   "cooldown": 1,
+   "range": 350,
+   "speed": 143,
+   "flying": false,
+   "abilities": {
+    "A09N": "Telescope",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0AJ"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0AH",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h0AJ": {
+   "name": "Helicopter",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1200,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    100,
+    140
+   ],
+   "cooldown": 1,
+   "range": 350,
+   "speed": 144,
+   "flying": false,
+   "abilities": {
+    "A00S": "Advanced Telescope",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0AH",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h0BJ": {
+   "name": "Polar Bear",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 600,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "siege",
+   "damage": [
+    45,
+    47
+   ],
+   "cooldown": 0.8,
+   "range": 100,
+   "speed": 155,
+   "flying": false,
+   "abilities": {
+    "A091": "Frost Aura",
+    "A09D": "Frost Aura",
+    "A034": "Bash",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BK"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0BJ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h0BK": {
+   "name": "Magnataur",
+   "gold": 170,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1330,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "siege",
+   "damage": [
+    161,
+    165
+   ],
+   "cooldown": 1.1,
+   "range": 180,
+   "speed": 156,
+   "flying": false,
+   "abilities": {
+    "A091": "Frost Aura",
+    "A09K": "Frost Aura",
+    "A093": "Critical Strike",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0BJ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h0C4": {
+   "name": "Young Witch Doctor",
+   "gold": 100,
+   "lumber": 0,
+   "food": 1,
+   "hp": 400,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    40,
+    40
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 168,
+   "flying": false,
+   "abilities": {
+    "A0AG": "Healing Aura",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0C2"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0C4",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 100
+  },
+  "h0C2": {
+   "name": "Elder Witch Doctor",
+   "gold": 200,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1100,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    106,
+    114
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 169,
+   "flying": false,
+   "abilities": {
+    "A0AF": "Greater Healing Aura",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0C4",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h0CQ": {
+   "name": "Necromancer",
+   "gold": 130,
+   "lumber": 0,
+   "food": 1,
+   "hp": 300,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    31,
+    42
+   ],
+   "cooldown": 1.1,
+   "range": 400,
+   "speed": 180,
+   "flying": false,
+   "abilities": {
+    "A0BA": "Raise Dead",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0CS",
+    "h0CV"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0CQ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 130
+  },
+  "h0CS": {
+   "name": "Necrolyte",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 750,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    77,
+    88
+   ],
+   "cooldown": 1.1,
+   "range": 400,
+   "speed": 181,
+   "flying": false,
+   "abilities": {
+    "A0BD": "Raise Dead",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0CQ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h0CV": {
+   "name": "Ghost",
+   "gold": 170,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1000,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    105,
+    115
+   ],
+   "cooldown": 1.1,
+   "range": 400,
+   "speed": 182,
+   "flying": false,
+   "abilities": {
+    "A0BE": "Heartstopper Aura",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0CQ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h0E2": {
+   "name": "Void Dragon",
+   "gold": 150,
+   "lumber": 0,
+   "food": 1,
+   "hp": 630,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    47,
+    62
+   ],
+   "cooldown": 0.8,
+   "range": 375,
+   "speed": 191,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0E3"
+   ],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0E2",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 150
+  },
+  "h0E3": {
+   "name": "Obliteration Dragon",
+   "gold": 190,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1300,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    83,
+    88
+   ],
+   "cooldown": 0.6,
+   "range": 375,
+   "speed": 192,
+   "flying": false,
+   "abilities": {
+    "A0DF": "Extinction",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 4,
+   "base": "h0E2",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 340
+  },
+  "h06Q": {
+   "name": "Harlot",
+   "gold": 180,
+   "lumber": 0,
+   "food": 1,
+   "hp": 835,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "pierce",
+   "damage": [
+    100,
+    108
+   ],
+   "cooldown": 1.05,
+   "range": 90,
+   "speed": 89,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h06R"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h06Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h06R": {
+   "name": "Mistress",
+   "gold": 180,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1580,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "pierce",
+   "damage": [
+    153,
+    169
+   ],
+   "cooldown": 1.05,
+   "range": 90,
+   "speed": 90,
+   "flying": false,
+   "abilities": {
+    "A05C": "Seduce",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h06Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 360
+  },
+  "h018": {
+   "name": "Grizzly",
+   "gold": 180,
+   "lumber": 0,
+   "food": 1,
+   "hp": 925,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    99,
+    115
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 22,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h019"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h018",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h019": {
+   "name": "Greymane",
+   "gold": 205,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1585,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    142,
+    168
+   ],
+   "cooldown": 0.8,
+   "range": 90,
+   "speed": 23,
+   "flying": false,
+   "abilities": {
+    "A00H": "Battle Cry",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h018",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 385
+  },
+  "h01K": {
+   "name": "Halfbreed",
+   "gold": 195,
+   "lumber": 0,
+   "food": 1,
+   "hp": 1005,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    86,
+    90
+   ],
+   "cooldown": 0.9,
+   "range": 90,
+   "speed": 34,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01L"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h01K",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 195
+  },
+  "h01L": {
+   "name": "Goliath",
+   "gold": 225,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1655,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "siege",
+   "damage": [
+    246,
+    278
+   ],
+   "cooldown": 1.6,
+   "range": 180,
+   "speed": 35,
+   "flying": false,
+   "abilities": {
+    "A05J": "Reassurance",
+    "A00R": "Natural Armor",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h01K",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 420
+  },
+  "h048": {
+   "name": "Disciple",
+   "gold": 200,
+   "lumber": 0,
+   "food": 2,
+   "hp": 670,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    33,
+    37
+   ],
+   "cooldown": 1.75,
+   "range": 550,
+   "speed": 61,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A02L": "Mana Missile"
+   },
+   "upgrades": [
+    "h049"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h048",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 200
+  },
+  "h049": {
+   "name": "Messiah",
+   "gold": 260,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1085,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    119,
+    125
+   ],
+   "cooldown": 0.9,
+   "range": 550,
+   "speed": 62,
+   "flying": false,
+   "abilities": {
+    "A0CJ": "Mana Burst",
+    "A02Z": "Amplify Magic",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h048",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 460
+  },
+  "h00Q": {
+   "name": "Cyborg",
+   "gold": 200,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1065,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    121,
+    135
+   ],
+   "cooldown": 1.3,
+   "range": 180,
+   "speed": 10,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h00W"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h00Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 200
+  },
+  "h00W": {
+   "name": "Krogoth",
+   "gold": 290,
+   "lumber": 0,
+   "food": 3,
+   "hp": 2480,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    166,
+    174
+   ],
+   "cooldown": 1.1,
+   "range": 180,
+   "speed": 11,
+   "flying": false,
+   "abilities": {
+    "A00C": "Gear Up",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h00Q",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 490
+  },
+  "h01Z": {
+   "name": "Nightmare",
+   "gold": 215,
+   "lumber": 0,
+   "food": 2,
+   "hp": 995,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    15,
+    45
+   ],
+   "cooldown": 0.3,
+   "range": 90,
+   "speed": 49,
+   "flying": false,
+   "abilities": {
+    "A012": "Shadow Walker",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h020"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h01Z",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 215
+  },
+  "h020": {
+   "name": "Doppelganger",
+   "gold": 240,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1710,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    16,
+    38
+   ],
+   "cooldown": 0.15,
+   "range": 90,
+   "speed": 50,
+   "flying": false,
+   "abilities": {
+    "A013": "Fatality",
+    "A007": "Doppelganger SFX",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h01Z",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 455
+  },
+  "h05X": {
+   "name": "Apparition",
+   "gold": 250,
+   "lumber": 0,
+   "food": 2,
+   "hp": 665,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    118,
+    130
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 75,
+   "flying": false,
+   "abilities": {
+    "A0AR": "Sickness Aura",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h05Y"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h05X",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 250
+  },
+  "h05Y": {
+   "name": "Gravekeeper",
+   "gold": 200,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1025,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    209,
+    219
+   ],
+   "cooldown": 1.1,
+   "range": 500,
+   "speed": 76,
+   "flying": false,
+   "abilities": {
+    "A04W": "Despair Aura",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h05X",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 450
+  },
+  "h07U": {
+   "name": "Komodo",
+   "gold": 180,
+   "lumber": 0,
+   "food": 1,
+   "hp": 880,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    63,
+    74
+   ],
+   "cooldown": 0.8,
+   "range": 90,
+   "speed": 103,
+   "flying": false,
+   "abilities": {
+    "A06Y": "Submerge",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07V"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h07U",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h07V": {
+   "name": "Trident",
+   "gold": 250,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1770,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    140,
+    160
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 104,
+   "flying": false,
+   "abilities": {
+    "A0C8": "Slippery Skin",
+    "A070": "Concussion",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h07U",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 430
+  },
+  "h09T": {
+   "name": "Knight",
+   "gold": 200,
+   "lumber": 0,
+   "food": 1,
+   "hp": 880,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    70,
+    80
+   ],
+   "cooldown": 0.9,
+   "range": 180,
+   "speed": 132,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h09U"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h09T",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 200
+  },
+  "h09U": {
+   "name": "Cavalier",
+   "gold": 220,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1770,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    180,
+    191
+   ],
+   "cooldown": 1,
+   "range": 180,
+   "speed": 133,
+   "flying": false,
+   "abilities": {
+    "A07Q": "Harden Armor",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h09T",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 420
+  },
+  "h08V": {
+   "name": "Druid",
+   "gold": 200,
+   "lumber": 0,
+   "food": 2,
+   "hp": 815,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    76,
+    84
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 115,
+   "flying": false,
+   "abilities": {
+    "A07X": "Wrath of Nature",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h08Y",
+    "h08Z"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 200
+  },
+  "h08Y": {
+   "name": "Ascendant",
+   "gold": 220,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1450,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    111,
+    121
+   ],
+   "cooldown": 0.8,
+   "range": 500,
+   "speed": 116,
+   "flying": false,
+   "abilities": {
+    "A02D": "A02D",
+    "A0B1": "Faerie Fire",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 420
+  },
+  "h08Z": {
+   "name": "Master of Elements",
+   "gold": 220,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    170,
+    180
+   ],
+   "cooldown": 0.9,
+   "range": 180,
+   "speed": 117,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DG",
+    "h0DH",
+    "h0DJ",
+    "h0DI"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 420
+  },
+  "h0DG": {
+   "name": "Master of Air",
+   "gold": 10,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    180,
+    190
+   ],
+   "cooldown": 0.9,
+   "range": 180,
+   "speed": 118,
+   "flying": false,
+   "abilities": {
+    "A0C1": "A0C1",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DH",
+    "h0DJ",
+    "h0DI"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 430
+  },
+  "h0DH": {
+   "name": "Master of Water",
+   "gold": 10,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    180,
+    190
+   ],
+   "cooldown": 0.9,
+   "range": 180,
+   "speed": 119,
+   "flying": false,
+   "abilities": {
+    "A0C3": "A0C3",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DG",
+    "h0DJ",
+    "h0DI"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 430
+  },
+  "h0DJ": {
+   "name": "Master of Fire",
+   "gold": 10,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    180,
+    190
+   ],
+   "cooldown": 0.9,
+   "range": 180,
+   "speed": 120,
+   "flying": false,
+   "abilities": {
+    "A07Z": "A07Z",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DG",
+    "h0DH",
+    "h0DI"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 430
+  },
+  "h0DI": {
+   "name": "Master of Earth",
+   "gold": 10,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1850,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "siege",
+   "damage": [
+    180,
+    190
+   ],
+   "cooldown": 0.9,
+   "range": 180,
+   "speed": 121,
+   "flying": false,
+   "abilities": {
+    "A081": "A081",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DG",
+    "h0DH",
+    "h0DJ"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h08V",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 430
+  },
+  "h0AL": {
+   "name": "Goblin Alchemist",
+   "gold": 180,
+   "lumber": 0,
+   "food": 1,
+   "hp": 900,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    40,
+    45
+   ],
+   "cooldown": 1,
+   "range": 120,
+   "speed": 145,
+   "flying": false,
+   "abilities": {
+    "A089": "Chemical Rage",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0AO"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0AL",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h0AO": {
+   "name": "Goblin Blaster",
+   "gold": 220,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1850,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    140,
+    160
+   ],
+   "cooldown": 1,
+   "range": 180,
+   "speed": 146,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A08C": "Overclocking"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0AL",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 400
+  },
+  "h0BM": {
+   "name": "Wandigoo",
+   "gold": 180,
+   "lumber": 0,
+   "food": 1,
+   "hp": 775,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    90,
+    100
+   ],
+   "cooldown": 1.3,
+   "range": 180,
+   "speed": 157,
+   "flying": false,
+   "abilities": {
+    "A08Z": "Rampage",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BL"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0BM",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h0BL": {
+   "name": "Ancient Wandigoo",
+   "gold": 250,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1810,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    173,
+    187
+   ],
+   "cooldown": 1.1,
+   "range": 180,
+   "speed": 158,
+   "flying": false,
+   "abilities": {
+    "A08X": "Rampage",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0BM",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 430
+  },
+  "h0C5": {
+   "name": "Wyvern",
+   "gold": 180,
+   "lumber": 0,
+   "food": 1,
+   "hp": 700,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    82,
+    98
+   ],
+   "cooldown": 1,
+   "range": 500,
+   "speed": 170,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0C8"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0C5",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 180
+  },
+  "h0C8": {
+   "name": "Wind rider",
+   "gold": 200,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1200,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    104,
+    120
+   ],
+   "cooldown": 0.8,
+   "range": 500,
+   "speed": 171,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell",
+    "A09Z": "Envenomed Spears"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0C5",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 380
+  },
+  "h0CW": {
+   "name": "Zombie",
+   "gold": 190,
+   "lumber": 0,
+   "food": 1,
+   "hp": 880,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    61,
+    66
+   ],
+   "cooldown": 0.75,
+   "range": 100,
+   "speed": 183,
+   "flying": false,
+   "abilities": {
+    "A0BI": "Infectious diseases",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0CY"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0CW",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 190
+  },
+  "h0CY": {
+   "name": "The Butcher",
+   "gold": 220,
+   "lumber": 0,
+   "food": 3,
+   "hp": 1980,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    257,
+    295
+   ],
+   "cooldown": 1.65,
+   "range": 120,
+   "speed": 184,
+   "flying": false,
+   "abilities": {
+    "A0BJ": "Plague",
+    "A0BR": "Life Steal",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0CW",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 410
+  },
+  "h0DQ": {
+   "name": "Time Stealer",
+   "gold": 220,
+   "lumber": 0,
+   "food": 2,
+   "hp": 980,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    98,
+    118
+   ],
+   "cooldown": 1.15,
+   "range": 90,
+   "speed": 193,
+   "flying": false,
+   "abilities": {
+    "A0DB": "Absorption",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0DP"
+   ],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0DQ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 220
+  },
+  "h0DP": {
+   "name": "Time Eater",
+   "gold": 260,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1780,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    136,
+    146
+   ],
+   "cooldown": 0.95,
+   "range": 90,
+   "speed": 194,
+   "flying": false,
+   "abilities": {
+    "A0DC": "Timeless",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 5,
+   "base": "h0DQ",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 480
+  },
+  "h01A": {
+   "name": "Spawn of Dragon",
+   "gold": 265,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1360,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    141,
+    159
+   ],
+   "cooldown": 1.5,
+   "range": 180,
+   "speed": 24,
+   "flying": false,
+   "abilities": {
+    "A00I": "Circle Slash",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h01B"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h01A",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 265
+  },
+  "h01B": {
+   "name": "Dragon Aspect",
+   "gold": 320,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2195,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    232,
+    247
+   ],
+   "cooldown": 1.6,
+   "range": 350,
+   "speed": 25,
+   "flying": false,
+   "abilities": {
+    "A00J": "Whitefire",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h01A",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 585
+  },
+  "h06S": {
+   "name": "Minotaur",
+   "gold": 275,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1465,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    128,
+    152
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 91,
+   "flying": false,
+   "abilities": {
+    "A05D": "Tremor",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h06T"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h06S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 275
+  },
+  "h06T": {
+   "name": "Bigfoot",
+   "gold": 325,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2585,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    233,
+    257
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 92,
+   "flying": false,
+   "abilities": {
+    "A05E": "Fissure",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h06S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 600
+  },
+  "h021": {
+   "name": "Lord of Death",
+   "gold": 300,
+   "lumber": 0,
+   "food": 2,
+   "hp": 845,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    35,
+    45
+   ],
+   "cooldown": 0.5,
+   "range": 400,
+   "speed": 51,
+   "flying": false,
+   "abilities": {
+    "A02P": "Invoke Inferno",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h022"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h021",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h022": {
+   "name": "Hades",
+   "gold": 350,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1475,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    70,
+    80
+   ],
+   "cooldown": 0.5,
+   "range": 400,
+   "speed": 52,
+   "flying": false,
+   "abilities": {
+    "A02O": "Diablo",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h021",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 650
+  },
+  "h05Z": {
+   "name": "Dark Priest",
+   "gold": 325,
+   "lumber": 0,
+   "food": 2,
+   "hp": 690,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    100,
+    121
+   ],
+   "cooldown": 0.82,
+   "range": 700,
+   "speed": 77,
+   "flying": false,
+   "abilities": {
+    "A04P": "Dark Priest SFX",
+    "A04J": "Haunting",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h060"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h05Z",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 325
+  },
+  "h060": {
+   "name": "Meridian",
+   "gold": 350,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1000,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    196,
+    224
+   ],
+   "cooldown": 1,
+   "range": 700,
+   "speed": 78,
+   "flying": false,
+   "abilities": {
+    "A04S": "Ghost Essence",
+    "A04R": "Lightning Attack",
+    "A04K": "Catastrophe",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h05Z",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 675
+  },
+  "h04A": {
+   "name": "Seer of Darkness",
+   "gold": 345,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1050,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    142,
+    156
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 63,
+   "flying": false,
+   "abilities": {
+    "A01H": "Energy Shield",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h04B"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h04A",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 345
+  },
+  "h04B": {
+   "name": "Fenix",
+   "gold": 400,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1700,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    193,
+    205
+   ],
+   "cooldown": 0.98,
+   "range": 400,
+   "speed": 64,
+   "flying": false,
+   "abilities": {
+    "A01H": "Energy Shield",
+    "A01I": "Focus Energy",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h04A",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 745
+  },
+  "h01M": {
+   "name": "Yggdrasil",
+   "gold": 290,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1250,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "magic",
+   "damage": [
+    91,
+    101
+   ],
+   "cooldown": 0.8,
+   "range": 180,
+   "speed": 36,
+   "flying": false,
+   "abilities": {
+    "A02A": "Sacred Blessing",
+    "A008": "Sell",
+    "A02F": "Sacred Blessing"
+   },
+   "upgrades": [
+    "h01N",
+    "h01O"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h01M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 290
+  },
+  "h01N": {
+   "name": "Tree of Life",
+   "gold": 380,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2350,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "magic",
+   "damage": [
+    301,
+    334
+   ],
+   "cooldown": 1.8,
+   "range": 180,
+   "speed": 37,
+   "flying": false,
+   "abilities": {
+    "A01A": "Tree of Life SFX",
+    "A008": "Sell",
+    "A02B": "Water of Life",
+    "A02G": "Water of Life"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h01M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 670
+  },
+  "h01O": {
+   "name": "Tree of Knowledge",
+   "gold": 380,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2570,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "chaos",
+   "damage": [
+    201,
+    221
+   ],
+   "cooldown": 1.2,
+   "range": 180,
+   "speed": 38,
+   "flying": false,
+   "abilities": {
+    "A00N": "Forbidden Fruit",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h01M",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 670
+  },
+  "h00S": {
+   "name": "Neotank",
+   "gold": 360,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1420,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    143,
+    159
+   ],
+   "cooldown": 0.9,
+   "range": 450,
+   "speed": 12,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h00V"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h00S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 360
+  },
+  "h00V": {
+   "name": "Doomsday Machine",
+   "gold": 450,
+   "lumber": 0,
+   "food": 5,
+   "hp": 3015,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    303,
+    353
+   ],
+   "cooldown": 0.9,
+   "range": 450,
+   "speed": 13,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h00S",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 810
+  },
+  "h07W": {
+   "name": "Sea Giant",
+   "gold": 280,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1380,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    119,
+    131
+   ],
+   "cooldown": 0.95,
+   "range": 180,
+   "speed": 105,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h07X"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h07W",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 280
+  },
+  "h07X": {
+   "name": "Hydra",
+   "gold": 340,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1660,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "magic",
+   "damage": [
+    178,
+    205
+   ],
+   "cooldown": 1.05,
+   "range": 325,
+   "speed": 106,
+   "flying": false,
+   "abilities": {
+    "A074": "Triple Attack",
+    "A072": "Mitosis",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h07W",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 620
+  },
+  "h090": {
+   "name": "Moon Guard",
+   "gold": 300,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1350,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    79,
+    89
+   ],
+   "cooldown": 0.6,
+   "range": 90,
+   "speed": 122,
+   "flying": false,
+   "abilities": {
+    "A07H": "Fan of Knives",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h093"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h090",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h093": {
+   "name": "Warden",
+   "gold": 350,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2730,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    140,
+    160
+   ],
+   "cooldown": 0.5,
+   "range": 90,
+   "speed": 123,
+   "flying": false,
+   "abilities": {
+    "A07L": "Coup De Grace",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h090",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 650
+  },
+  "h0A3": {
+   "name": "Dragon Hawk",
+   "gold": 320,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1480,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    120,
+    128
+   ],
+   "cooldown": 0.8,
+   "range": 350,
+   "speed": 134,
+   "flying": false,
+   "abilities": {
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0A0"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0A3",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 320
+  },
+  "h0A0": {
+   "name": "Royal Griffin",
+   "gold": 360,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2675,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    300,
+    300
+   ],
+   "cooldown": 1.5,
+   "range": 350,
+   "speed": 135,
+   "flying": false,
+   "abilities": {
+    "A0BV": "Storm Hammers",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0A3",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 680
+  },
+  "h0AR": {
+   "name": "Steamroller",
+   "gold": 305,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1350,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    130,
+    150
+   ],
+   "cooldown": 1,
+   "range": 180,
+   "speed": 147,
+   "flying": false,
+   "abilities": {
+    "A088": "Goblin Driver",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0AQ"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0AR",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 305
+  },
+  "h0AQ": {
+   "name": "Assault Tank",
+   "gold": 350,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2300,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    252,
+    268
+   ],
+   "cooldown": 1,
+   "range": 325,
+   "speed": 148,
+   "flying": false,
+   "abilities": {
+    "A088": "Goblin Driver",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0AR",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 655
+  },
+  "h0BO": {
+   "name": "Young Frost Dragon",
+   "gold": 285,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1360,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    140,
+    145
+   ],
+   "cooldown": 1.2,
+   "range": 300,
+   "speed": 159,
+   "flying": false,
+   "abilities": {
+    "A096": "Breath of Frost",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0BP"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0BO",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 285
+  },
+  "h0BP": {
+   "name": "Azure Dragon",
+   "gold": 340,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2315,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "magic",
+   "damage": [
+    232,
+    247
+   ],
+   "cooldown": 1.6,
+   "range": 360,
+   "speed": 160,
+   "flying": false,
+   "abilities": {
+    "A095": "Azure's Breath",
+    "A09B": "Azure's Armor",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0BO",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 625
+  },
+  "h0C9": {
+   "name": "Orc Warchief",
+   "gold": 300,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1400,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    190,
+    200
+   ],
+   "cooldown": 1.5,
+   "range": 150,
+   "speed": 172,
+   "flying": false,
+   "abilities": {
+    "A07K": "Pulverize",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0CC"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0C9",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 300
+  },
+  "h0CC": {
+   "name": "Thrall",
+   "gold": 380,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2500,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "chaos",
+   "damage": [
+    252,
+    268
+   ],
+   "cooldown": 1,
+   "range": 180,
+   "speed": 173,
+   "flying": false,
+   "abilities": {
+    "A09Y": "Storm Bolt",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0C9",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 680
+  },
+  "h0D0": {
+   "name": "Guardian of Death",
+   "gold": 320,
+   "lumber": 0,
+   "food": 2,
+   "hp": 1550,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    121,
+    143
+   ],
+   "cooldown": 1.2,
+   "range": 180,
+   "speed": 185,
+   "flying": false,
+   "abilities": {
+    "A0B2": "Cleaving Attack",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0D2"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0D0",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 320
+  },
+  "h0D2": {
+   "name": "Death Dragon",
+   "gold": 380,
+   "lumber": 0,
+   "food": 4,
+   "hp": 2600,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    313,
+    328
+   ],
+   "cooldown": 1.6,
+   "range": 350,
+   "speed": 186,
+   "flying": false,
+   "abilities": {
+    "A0B4": "Death's Breath",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0D0",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 700
+  },
+  "h0E0": {
+   "name": "Ambassador of Darkness",
+   "gold": 340,
+   "lumber": 0,
+   "food": 2,
+   "hp": 845,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    55,
+    63
+   ],
+   "cooldown": 0.7,
+   "range": 425,
+   "speed": 195,
+   "flying": false,
+   "abilities": {
+    "A0DG": "Invoke Chaos",
+    "A008": "Sell"
+   },
+   "upgrades": [
+    "h0E8"
+   ],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0E0",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 340
+  },
+  "h0E8": {
+   "name": "Pure Darkness",
+   "gold": 360,
+   "lumber": 0,
+   "food": 4,
+   "hp": 1420,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    111,
+    126
+   ],
+   "cooldown": 0.9,
+   "range": 425,
+   "speed": 196,
+   "flying": false,
+   "abilities": {
+    "A0DI": "Invoke Darkness",
+    "A008": "Sell"
+   },
+   "upgrades": [],
+   "kind": "fighter",
+   "tier": 6,
+   "base": "h0E0",
+   "build_seconds": 5,
+   "attach": false,
+   "value": 700
+  },
+  "h002": {
+   "name": "Crab",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 30,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "pierce",
+   "damage": [
+    3,
+    4
+   ],
+   "cooldown": 1.25,
+   "range": 90,
+   "speed": 225,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h000": {
+   "name": "Murloc",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 35,
+   "armor": 3,
+   "armor_type": "none",
+   "attack_type": "normal",
+   "damage": [
+    3,
+    5
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 275,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h005": {
+   "name": "Scorpion",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 55,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    7,
+    9
+   ],
+   "cooldown": 1.1,
+   "range": 90,
+   "speed": 325,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h001": {
+   "name": "Quilbeast",
+   "gold": 205,
+   "lumber": 30,
+   "food": 1,
+   "hp": 65,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "pierce",
+   "damage": [
+    5,
+    7
+   ],
+   "cooldown": 0.9,
+   "range": 400,
+   "speed": 300,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00I": {
+   "name": "Hawk",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 100,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    8,
+    10
+   ],
+   "cooldown": 0.8,
+   "range": 90,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h003": {
+   "name": "Rock Golem",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 120,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    19,
+    20
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 300,
+   "flying": false,
+   "abilities": {
+    "A0C4": "Round 6"
+   },
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h004": {
+   "name": "Satyr",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 185,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    25,
+    27
+   ],
+   "cooldown": 1.2,
+   "range": 100,
+   "speed": 375,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h007": {
+   "name": "Acolyte",
+   "gold": 205,
+   "lumber": 30,
+   "food": 1,
+   "hp": 155,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    13,
+    17
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 300,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h008": {
+   "name": "Zombie",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 183,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    22,
+    24
+   ],
+   "cooldown": 1.1,
+   "range": 120,
+   "speed": 280,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "H05I": {
+   "name": "Draenei Chieftain",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 3000,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "chaos",
+   "damage": [
+    153,
+    189
+   ],
+   "cooldown": 0.7,
+   "range": 180,
+   "speed": 200,
+   "flying": false,
+   "abilities": {
+    "A04Y": "Boss Unit"
+   },
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00A": {
+   "name": "Clockwerk Goblin",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 350,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    25,
+    30
+   ],
+   "cooldown": 0.8,
+   "range": 90,
+   "speed": 325,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00B": {
+   "name": "Siren",
+   "gold": 205,
+   "lumber": 30,
+   "food": 1,
+   "hp": 210,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    16,
+    18
+   ],
+   "cooldown": 0.8,
+   "range": 400,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00C": {
+   "name": "Couatl",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 285,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    30,
+    33
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 375,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00D": {
+   "name": "Tuskar Warrior",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 640,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    82,
+    86
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00E": {
+   "name": "Centaur",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 515,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    74,
+    84
+   ],
+   "cooldown": 1.5,
+   "range": 90,
+   "speed": 300,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00F": {
+   "name": "Salamander",
+   "gold": 205,
+   "lumber": 30,
+   "food": 1,
+   "hp": 347,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    34,
+    40
+   ],
+   "cooldown": 1,
+   "range": 400,
+   "speed": 325,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00G": {
+   "name": "Flesh Golem",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 699,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    84,
+    88
+   ],
+   "cooldown": 1.2,
+   "range": 150,
+   "speed": 325,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00H": {
+   "name": "Sludge Flinger",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 780,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    47,
+    54
+   ],
+   "cooldown": 0.9,
+   "range": 120,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h00J": {
+   "name": "Giant Spider",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 945,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    71,
+    77
+   ],
+   "cooldown": 0.8,
+   "range": 150,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "H05J": {
+   "name": "Dragon Turtle",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 7100,
+   "armor": 9,
+   "armor_type": "large",
+   "attack_type": "chaos",
+   "damage": [
+    186,
+    221
+   ],
+   "cooldown": 0.51,
+   "range": 400,
+   "speed": 350,
+   "flying": false,
+   "abilities": {
+    "A05M": "Torrent",
+    "A04Y": "Boss Unit"
+   },
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03P": {
+   "name": "Hippogryph",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 999,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    57,
+    64
+   ],
+   "cooldown": 0.6,
+   "range": 180,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03Q": {
+   "name": "Mammoth",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 900,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    99,
+    108
+   ],
+   "cooldown": 1.4,
+   "range": 120,
+   "speed": 275,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03R": {
+   "name": "Wildkin",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 1475,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    102,
+    114
+   ],
+   "cooldown": 1.05,
+   "range": 120,
+   "speed": 300,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03T": {
+   "name": "Revenant",
+   "gold": 205,
+   "lumber": 30,
+   "food": 1,
+   "hp": 1350,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "magic",
+   "damage": [
+    89,
+    99
+   ],
+   "cooldown": 1.15,
+   "range": 400,
+   "speed": 330,
+   "flying": false,
+   "abilities": {
+    "A0B8": "Lightning Attack"
+   },
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03U": {
+   "name": "Succubus",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 1650,
+   "armor": 3,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    80,
+    86
+   ],
+   "cooldown": 0.66,
+   "range": 150,
+   "speed": 420,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03S": {
+   "name": "Myrmidon",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 1960,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    161,
+    171
+   ],
+   "cooldown": 1.2,
+   "range": 160,
+   "speed": 375,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03V": {
+   "name": "Doom Guard",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 2159,
+   "armor": 3,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    121,
+    129
+   ],
+   "cooldown": 0.85,
+   "range": 180,
+   "speed": 400,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h03W": {
+   "name": "Juggernaut",
+   "gold": 205,
+   "lumber": 30,
+   "food": 1,
+   "hp": 3700,
+   "armor": 3,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    182,
+    202
+   ],
+   "cooldown": 0.9,
+   "range": 400,
+   "speed": 325,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h006": {
+   "name": "Frost Wyrm",
+   "gold": 135,
+   "lumber": 0,
+   "food": 1,
+   "hp": 2732,
+   "armor": 3,
+   "armor_type": "large",
+   "attack_type": "magic",
+   "damage": [
+    230,
+    250
+   ],
+   "cooldown": 1.2,
+   "range": 300,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "H05K": {
+   "name": "Magnataur",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 17055,
+   "armor": 16,
+   "armor_type": "normal",
+   "attack_type": "chaos",
+   "damage": [
+    736,
+    802
+   ],
+   "cooldown": 0.45,
+   "range": 100,
+   "speed": 400,
+   "flying": false,
+   "abilities": {
+    "A0E4": "Pulverize Magnatauer",
+    "A04Y": "Boss Unit"
+   },
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h05L": {
+   "name": "Legion Lord",
+   "gold": 0,
+   "lumber": 0,
+   "food": 1,
+   "hp": 2670,
+   "armor": 20,
+   "armor_type": "none",
+   "attack_type": "chaos",
+   "damage": [
+    248,
+    269
+   ],
+   "cooldown": 1,
+   "range": 225,
+   "speed": 350,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "creep"
+  },
+  "h04O": {
+   "name": "Militia",
+   "gold": 0,
+   "lumber": 20,
+   "food": 0,
+   "hp": 50,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    5,
+    5
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 270,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 1,
+   "shop": "n011"
+  },
+  "h04P": {
+   "name": "Bowman",
+   "gold": 0,
+   "lumber": 40,
+   "food": 0,
+   "hp": 70,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    8,
+    10
+   ],
+   "cooldown": 0.9,
+   "range": 400,
+   "speed": 250,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 2,
+   "shop": "n011"
+  },
+  "h04R": {
+   "name": "Ghoul",
+   "gold": 0,
+   "lumber": 40,
+   "food": 0,
+   "hp": 105,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    10,
+    14
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 385,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 2,
+   "shop": "n011"
+  },
+  "h04S": {
+   "name": "Warrior",
+   "gold": 0,
+   "lumber": 60,
+   "food": 0,
+   "hp": 155,
+   "armor": 0,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    21,
+    23
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A03L": "Maul",
+    "A04G": "Bash"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 2,
+   "shop": "n011"
+  },
+  "h04Q": {
+   "name": "Whelp",
+   "gold": 0,
+   "lumber": 100,
+   "food": 0,
+   "hp": 260,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    37,
+    43
+   ],
+   "cooldown": 1.4,
+   "range": 130,
+   "speed": 270,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 5,
+   "shop": "n011"
+  },
+  "h04T": {
+   "name": "Hermit",
+   "gold": 0,
+   "lumber": 100,
+   "food": 0,
+   "hp": 230,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    25,
+    27
+   ],
+   "cooldown": 1.1,
+   "range": 250,
+   "speed": 250,
+   "flying": false,
+   "abilities": {
+    "A035": "Healing Aura",
+    "A03F": "Healing Aura"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 4,
+   "shop": "n011"
+  },
+  "h04U": {
+   "name": "Dino",
+   "gold": 0,
+   "lumber": 120,
+   "food": 0,
+   "hp": 275,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    31,
+    35
+   ],
+   "cooldown": 1.05,
+   "range": 250,
+   "speed": 200,
+   "flying": false,
+   "abilities": {
+    "A0BM": "Lightning Attack"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 7,
+   "shop": "n011"
+  },
+  "h04V": {
+   "name": "Commander",
+   "gold": 0,
+   "lumber": 120,
+   "food": 0,
+   "hp": 260,
+   "armor": 0,
+   "armor_type": "normal",
+   "attack_type": "pierce",
+   "damage": [
+    30,
+    32
+   ],
+   "cooldown": 1.2,
+   "range": 300,
+   "speed": 250,
+   "flying": false,
+   "abilities": {
+    "A07F": "Battle Drums"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 5,
+   "shop": "n011"
+  },
+  "h04W": {
+   "name": "Furbolg",
+   "gold": 0,
+   "lumber": 140,
+   "food": 0,
+   "hp": 390,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    36,
+    50
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 285,
+   "flying": false,
+   "abilities": {
+    "A07E": "Resilience Aura"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 6,
+   "shop": "n011"
+  },
+  "h04X": {
+   "name": "Wyvern",
+   "gold": 0,
+   "lumber": 180,
+   "food": 0,
+   "hp": 390,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "pierce",
+   "damage": [
+    41,
+    47
+   ],
+   "cooldown": 1,
+   "range": 300,
+   "speed": 270,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 9,
+   "shop": "n011"
+  },
+  "h04Y": {
+   "name": "Chariot",
+   "gold": 0,
+   "lumber": 200,
+   "food": 0,
+   "hp": 260,
+   "armor": 0,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    43,
+    47
+   ],
+   "cooldown": 1.8,
+   "range": 700,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A03Q": "Regicide",
+    "A0BW": "Demolish"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 10,
+   "shop": "n011"
+  },
+  "h04Z": {
+   "name": "Blood Orc",
+   "gold": 0,
+   "lumber": 200,
+   "food": 0,
+   "hp": 515,
+   "armor": 0,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    66,
+    72
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 475,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 10,
+   "shop": "n011"
+  },
+  "h0BB": {
+   "name": "Frost Wolf",
+   "gold": 0,
+   "lumber": 240,
+   "food": 0,
+   "hp": 650,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "normal",
+   "damage": [
+    46,
+    54
+   ],
+   "cooldown": 0.7,
+   "range": 90,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A03J": "Frost Aura",
+    "A039": "Frost Aura"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 12,
+   "shop": "h05D"
+  },
+  "h09E": {
+   "name": "Ice Troll",
+   "gold": 0,
+   "lumber": 240,
+   "food": 0,
+   "hp": 545,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "pierce",
+   "damage": [
+    54,
+    62
+   ],
+   "cooldown": 1.2,
+   "range": 275,
+   "speed": 250,
+   "flying": false,
+   "abilities": {
+    "A03H": "Cold Attack",
+    "A01M": "Cold Attack"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 12,
+   "shop": "h05D"
+  },
+  "h0B1": {
+   "name": "Warlock",
+   "gold": 0,
+   "lumber": 300,
+   "food": 0,
+   "hp": 585,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    59,
+    67
+   ],
+   "cooldown": 1.25,
+   "range": 400,
+   "speed": 250,
+   "flying": false,
+   "abilities": {
+    "A03A": "A03A",
+    "A03N": "Corruption"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 14,
+   "shop": "h05D"
+  },
+  "h0B2": {
+   "name": "Pandaren",
+   "gold": 0,
+   "lumber": 300,
+   "food": 0,
+   "hp": 775,
+   "armor": 0,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    82,
+    90
+   ],
+   "cooldown": 1,
+   "range": 90,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A03O": "Hotblood"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 15,
+   "shop": "h05D"
+  },
+  "h0B4": {
+   "name": "Ballista",
+   "gold": 0,
+   "lumber": 340,
+   "food": 0,
+   "hp": 530,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "siege",
+   "damage": [
+    88,
+    98
+   ],
+   "cooldown": 1.6,
+   "range": 700,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A03P": "Regicide",
+    "A037": "Regicide"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 17,
+   "shop": "h05D"
+  },
+  "h0B5": {
+   "name": "Shaman",
+   "gold": 0,
+   "lumber": 400,
+   "food": 0,
+   "hp": 770,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "magic",
+   "damage": [
+    65,
+    73
+   ],
+   "cooldown": 0.9,
+   "range": 400,
+   "speed": 250,
+   "flying": false,
+   "abilities": {
+    "A03R": "Blood Rush",
+    "A03B": "Blood Rush"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 18,
+   "shop": "h05D"
+  },
+  "h0B6": {
+   "name": "Pudge",
+   "gold": 0,
+   "lumber": 400,
+   "food": 0,
+   "hp": 1050,
+   "armor": 0,
+   "armor_type": "large",
+   "attack_type": "normal",
+   "damage": [
+    141,
+    159
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A03C": "Fresh Meat"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 17,
+   "shop": "h05D"
+  },
+  "h0B7": {
+   "name": "Gargoyle",
+   "gold": 0,
+   "lumber": 440,
+   "food": 0,
+   "hp": 920,
+   "armor": 0,
+   "armor_type": "small",
+   "attack_type": "normal",
+   "damage": [
+    106,
+    116
+   ],
+   "cooldown": 1,
+   "range": 250,
+   "speed": 270,
+   "flying": false,
+   "abilities": {},
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 22,
+   "shop": "h05D"
+  },
+  "h0B8": {
+   "name": "Behemoth",
+   "gold": 0,
+   "lumber": 500,
+   "food": 0,
+   "hp": 1420,
+   "armor": 0,
+   "armor_type": "normal",
+   "attack_type": "siege",
+   "damage": [
+    145,
+    155
+   ],
+   "cooldown": 1.3,
+   "range": 90,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A038": "Spell Immunity",
+    "A03G": "Spell Immunity"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 25,
+   "shop": "h05D"
+  },
+  "h0BA": {
+   "name": "Kraken",
+   "gold": 0,
+   "lumber": 600,
+   "food": 0,
+   "hp": 1285,
+   "armor": 0,
+   "armor_type": "large",
+   "attack_type": "pierce",
+   "damage": [
+    131,
+    145
+   ],
+   "cooldown": 1.2,
+   "range": 400,
+   "speed": 270,
+   "flying": false,
+   "abilities": {
+    "A038": "Spell Immunity",
+    "A03G": "Spell Immunity",
+    "A03E": "Kraken Poison",
+    "A03M": "Kraken Poison",
+    "A035": "Healing Aura",
+    "A03F": "Healing Aura"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 30,
+   "shop": "h05D"
+  },
+  "h0B9": {
+   "name": "Infernal",
+   "gold": 0,
+   "lumber": 1000,
+   "food": 0,
+   "hp": 2500,
+   "armor": 0,
+   "armor_type": "medium",
+   "attack_type": "chaos",
+   "damage": [
+    165,
+    183
+   ],
+   "cooldown": 1.2,
+   "range": 90,
+   "speed": 325,
+   "flying": false,
+   "abilities": {
+    "A03D": "Bash",
+    "A03K": "Healing Aura"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 50,
+   "shop": "h05D"
+  },
+  "h0BQ": {
+   "name": "Demon",
+   "gold": 0,
+   "lumber": 1500,
+   "food": 0,
+   "hp": 3000,
+   "armor": 0,
+   "armor_type": "none",
+   "attack_type": "chaos",
+   "damage": [
+    221,
+    257
+   ],
+   "cooldown": 0.7,
+   "range": 350,
+   "speed": 280,
+   "flying": false,
+   "abilities": {
+    "A043": "Swiftness Aura",
+    "A0BL": "Command Aura"
+   },
+   "upgrades": [],
+   "kind": "mercenary",
+   "income": 70,
+   "shop": "h05D"
+  }
+ },
+ "waves": [
+  {
+   "level": 1,
+   "creep": "h002",
+   "count": 36,
+   "bounty": 3,
+   "prep_seconds": 40
+  },
+  {
+   "level": 2,
+   "creep": "h000",
+   "count": 45,
+   "bounty": 3,
+   "prep_seconds": 41
+  },
+  {
+   "level": 3,
+   "creep": "h005",
+   "count": 40,
+   "bounty": 4,
+   "prep_seconds": 41
+  },
+  {
+   "level": 4,
+   "creep": "h001",
+   "count": 36,
+   "bounty": 5,
+   "prep_seconds": 42
+  },
+  {
+   "level": 5,
+   "creep": "h00I",
+   "count": 36,
+   "bounty": 5,
+   "prep_seconds": 42
+  },
+  {
+   "level": 6,
+   "creep": "h003",
+   "count": 36,
+   "bounty": 5,
+   "prep_seconds": 43
+  },
+  {
+   "level": 7,
+   "creep": "h004",
+   "count": 30,
+   "bounty": 6,
+   "prep_seconds": 43
+  },
+  {
+   "level": 8,
+   "creep": "h007",
+   "count": 36,
+   "bounty": 6,
+   "prep_seconds": 44
+  },
+  {
+   "level": 9,
+   "creep": "h008",
+   "count": 45,
+   "bounty": 5,
+   "prep_seconds": 44
+  },
+  {
+   "level": 10,
+   "creep": "H05I",
+   "count": 3,
+   "bounty": 51,
+   "prep_seconds": 45
+  },
+  {
+   "level": 11,
+   "creep": "h00A",
+   "count": 27,
+   "bounty": 10,
+   "prep_seconds": 45
+  },
+  {
+   "level": 12,
+   "creep": "h00B",
+   "count": 45,
+   "bounty": 6,
+   "prep_seconds": 46
+  },
+  {
+   "level": 13,
+   "creep": "h00C",
+   "count": 45,
+   "bounty": 7,
+   "prep_seconds": 46
+  },
+  {
+   "level": 14,
+   "creep": "h00D",
+   "count": 26,
+   "bounty": 12,
+   "prep_seconds": 47
+  },
+  {
+   "level": 15,
+   "creep": "h00E",
+   "count": 36,
+   "bounty": 9,
+   "prep_seconds": 47
+  },
+  {
+   "level": 16,
+   "creep": "h00F",
+   "count": 45,
+   "bounty": 8,
+   "prep_seconds": 48
+  },
+  {
+   "level": 17,
+   "creep": "h00G",
+   "count": 35,
+   "bounty": 10,
+   "prep_seconds": 48
+  },
+  {
+   "level": 18,
+   "creep": "h00H",
+   "count": 45,
+   "bounty": 8,
+   "prep_seconds": 49
+  },
+  {
+   "level": 19,
+   "creep": "h00J",
+   "count": 36,
+   "bounty": 10,
+   "prep_seconds": 49
+  },
+  {
+   "level": 20,
+   "creep": "H05J",
+   "count": 3,
+   "bounty": 86,
+   "prep_seconds": 50
+  },
+  {
+   "level": 21,
+   "creep": "h03P",
+   "count": 36,
+   "bounty": 10,
+   "prep_seconds": 50
+  },
+  {
+   "level": 22,
+   "creep": "h03Q",
+   "count": 48,
+   "bounty": 9,
+   "prep_seconds": 51
+  },
+  {
+   "level": 23,
+   "creep": "h03R",
+   "count": 36,
+   "bounty": 11,
+   "prep_seconds": 51
+  },
+  {
+   "level": 24,
+   "creep": "h03T",
+   "count": 35,
+   "bounty": 11,
+   "prep_seconds": 52
+  },
+  {
+   "level": 25,
+   "creep": "h03U",
+   "count": 45,
+   "bounty": 9,
+   "prep_seconds": 52
+  },
+  {
+   "level": 26,
+   "creep": "h03S",
+   "count": 36,
+   "bounty": 12,
+   "prep_seconds": 53
+  },
+  {
+   "level": 27,
+   "creep": "h03V",
+   "count": 36,
+   "bounty": 12,
+   "prep_seconds": 53
+  },
+  {
+   "level": 28,
+   "creep": "h03W",
+   "count": 18,
+   "bounty": 23,
+   "prep_seconds": 54
+  },
+  {
+   "level": 29,
+   "creep": "h006",
+   "count": 30,
+   "bounty": 14,
+   "prep_seconds": 54
+  },
+  {
+   "level": 30,
+   "creep": "H05K",
+   "count": 3,
+   "bounty": 123,
+   "prep_seconds": 55
+  },
+  {
+   "level": 31,
+   "creep": "h05L",
+   "count": 15,
+   "bounty": 0,
+   "prep_seconds": 55
+  }
+ ],
+ "mercenaries": [
+  "h04O",
+  "h04P",
+  "h04R",
+  "h04S",
+  "h04Q",
+  "h04T",
+  "h04U",
+  "h04V",
+  "h04W",
+  "h04X",
+  "h04Y",
+  "h04Z",
+  "h0BB",
+  "h09E",
+  "h0B1",
+  "h0B2",
+  "h0B4",
+  "h0B5",
+  "h0B6",
+  "h0B7",
+  "h0B8",
+  "h0BA",
+  "h0B9",
+  "h0BQ"
+ ],
+ "economy": {
+  "start": {
+   "gold": 300,
+   "lumber": 100,
+   "food_cap": 15
+  },
+  "worker": {
+   "code": "e003",
+   "trained_at": "h023",
+   "gold": 50,
+   "food": 1,
+   "max": 7
+  },
+  "research": {
+   "food": {
+    "code": "R00I",
+    "at": "h024",
+    "food_cap": 8,
+    "levels": 23,
+    "gold": [
+     24,
+     0
+    ],
+    "lumber": [
+     80,
+     0
+    ],
+    "seconds": [
+     8,
+     0
+    ]
+   },
+   "lumber_1": {
+    "code": "R003",
+    "at": "h023",
+    "levels": 8,
+    "gold": [
+     60,
+     20
+    ],
+    "lumber": [
+     60,
+     20
+    ],
+    "seconds": [
+     22,
+     2
+    ]
+   },
+   "lumber_2": {
+    "code": "R00H",
+    "at": "h023",
+    "levels": 7,
+    "gold": [
+     200,
+     0
+    ],
+    "lumber": [
+     200,
+     0
+    ],
+    "seconds": [
+     40,
+     0
+    ]
+   }
+  },
+  "king_upgrades": {
+   "u008": {
+    "name": "Upgrade King Hit Points",
+    "lumber": 80,
+    "income": 3,
+    "at": "h023"
+   },
+   "u009": {
+    "name": "Upgrade King Attack",
+    "lumber": 80,
+    "income": 3,
+    "at": "h023"
+   },
+   "u00A": {
+    "name": "Upgrade King Regeneration",
+    "lumber": 80,
+    "income": 3,
+    "at": "h023"
+   }
+  },
+  "sell_refund": {
+   "built_this_round": 1.0,
+   "older": 0.5
+  }
+ }
+}

@@ -38,10 +38,25 @@ DEFAULT_MAP = Path(os.environ.get("LTD_MAP", Path.home() / "Projects" / "warcraf
 ScriptPatch = Callable[[str], str]
 
 
-def inject_custom(script: str, cfg: HarnessConfig) -> str:
+@dataclass(frozen=True)
+class ExtraJass:
+    """Свой JASS, вшиваемый в карту вместе с обвязкой: глобальные переменные, функции (им доступны
+    и переменные карты, и функции обвязки вроде W3S_Ev) и имя функции, запускаемой в конце main."""
+
+    globals: str
+    functions: str
+    init: str
+
+
+def inject_custom(script: str, cfg: HarnessConfig, extra: ExtraJass | None = None) -> str:
     """Скрипт карты с вшитой полной обвязкой (w3sim.j), без «мили»-замен."""
     j = script.replace("\r\n", "\n")
     glob, body = _split_harness(harness_source(), cfg)
+    start = 'call ExecuteFunc("W3S_Init")\n'
+    if extra is not None:
+        glob += extra.globals.strip("\n") + "\n"
+        body += "\n" + extra.functions.strip("\n") + "\n"
+        start += f'call ExecuteFunc("{extra.init}")\n'
 
     def sub_once(pattern: str, repl, text: str, what: str) -> str:
         out, n = re.subn(pattern, repl, text, count=1, flags=re.M)
@@ -56,19 +71,18 @@ def inject_custom(script: str, cfg: HarnessConfig) -> str:
         # цепляемся не за его вызов, а за конец функции. ExecuteFunc — новый поток JASS со своим лимитом
         # операций: main этой карты огромный, и прямой вызов W3S_Init обрывался по лимиту
         return sub_once(r"(^" + main_head + r"\n(?:.*\n)*?)(^endfunction)",
-                        lambda m: m.group(1) + 'call ExecuteFunc("W3S_Init")\n' + m.group(2), j, "функция main")
+                        lambda m: m.group(1) + start + m.group(2), j, "функция main")
     # Скрипт сжат оптимизатором: операторы идут подряд без переводов строк (Legion TD Mega 3.43). Правим по
     # подстрокам: глобальные — перед endglobals, функции обвязки — перед main, вызов — перед концом main.
     g, m = j.find("endglobals"), j.find(main_head)
     if g < 0 or m < 0:
         raise MapBuildError("скрипт карты: не найдены endglobals или main")
     end = j.find("endfunction", m)
-    return (j[:g] + "\n" + glob + j[g:m] + "\n" + body + "\n" + j[m:end] + '\ncall ExecuteFunc("W3S_Init")\n'
-            + j[end:])
+    return (j[:g] + "\n" + glob + j[g:m] + "\n" + body + "\n" + j[m:end] + "\n" + start + j[end:])
 
 
 def build_custom_map(source: Path, dest: Path, cfg: HarnessConfig, patch: ScriptPatch | None = None,
-                     check: bool = True) -> Path:
+                     check: bool = True, extra: ExtraJass | None = None) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
     shutil.copyfile(source, tmp)
@@ -80,9 +94,9 @@ def build_custom_map(source: Path, dest: Path, cfg: HarnessConfig, patch: Script
             script = m.read(name).decode("latin-1").replace("\r\n", "\n")
         if patch is not None:
             script = patch(script)
-        out = inject_custom(script, cfg)
+        out = inject_custom(script, cfg, extra)
         if check:
-            pjass_check(out)
+            pjass_check(out.replace("\r", "\n"))  # в сжатых скриптах встречается одиночный \r как перевод строки
         data = out.replace("\n", "\r\n").encode("latin-1")
         try:
             with MpqArchive(tmp, writable=True) as m:
@@ -111,6 +125,7 @@ class LegionSetup(GameSetup):
     patch: ScriptPatch | None = None
     patch_tag: str = ""
     pjass: bool = True
+    extra: ExtraJass | None = None  # свой JASS рядом с обвязкой (для Mega — ltd.mega.STATE_JASS)
 
     def __post_init__(self):
         self.map = str(self.map if Path(self.map).exists() else DEFAULT_MAP)
@@ -138,13 +153,15 @@ class LegionSetup(GameSetup):
     def map_key(self, source: str | None = None) -> str:
         import hashlib
         base = super().map_key(source)
-        extra = f"ltd:{self.patch_tag}:{self.agent_slot}:{self.agent_player}:{tuple(self.computer_slots)}:{Path(self.map).stat().st_size}"
+        jass = hashlib.sha1(repr(self.extra).encode()).hexdigest()[:8] if self.extra else ""
+        extra = f"ltd:{jass}:{self.patch_tag}:{self.agent_slot}:{self.agent_player}:{tuple(self.computer_slots)}:{Path(self.map).stat().st_size}"
         return hashlib.sha1((base + extra).encode()).hexdigest()[:12]
 
     def ensure_map(self) -> Path:
         cached = paths.CACHE_DIR / "maps" / f"{self.map_key()}.w3x"
         if not cached.exists():
-            build_custom_map(Path(self.map), cached, self.harness_config(), self.patch, check=self.pjass)
+            build_custom_map(Path(self.map), cached, self.harness_config(), self.patch, check=self.pjass,
+                             extra=self.extra)
         return cached
 
 
@@ -182,6 +199,17 @@ class LegionGame(GameInstance):
             return super()._launch_once()
         finally:
             stop.set()
+
+    _closed = False
+
+    def close(self) -> None:
+        """Закрыть игру — один раз. Базовый close() убивает все процессы префикса Wine, а префикс у партий
+        с одним именем общий: повторный вызов (его делает `__del__`, когда старый объект игры собирается
+        сборщиком мусора — обычно уже после запуска следующей партии) убивал новую игру."""
+        if self._closed:
+            return
+        self._closed = True
+        super().close()
 
     def start(self):
         if not self._display:
