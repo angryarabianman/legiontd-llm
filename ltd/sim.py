@@ -84,7 +84,7 @@ def inject_custom(script: str, cfg: HarnessConfig, extra: ExtraJass | None = Non
 def build_custom_map(source: Path, dest: Path, cfg: HarnessConfig, patch: ScriptPatch | None = None,
                      check: bool = True, extra: ExtraJass | None = None) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
+    tmp = dest.with_name(f".{dest.name}.{os.getpid()}.{threading.get_ident()}.tmp")  # карту могут собирать сразу несколько потоков
     shutil.copyfile(source, tmp)
     try:
         name = "war3map.j"
@@ -154,6 +154,9 @@ class LegionSetup(GameSetup):
         import hashlib
         base = super().map_key(source)
         jass = hashlib.sha1(repr(self.extra).encode()).hexdigest()[:8] if self.extra else ""
+        if self.patch is not None:  # текст правки скрипта тоже в ключе: иначе после её изменения берётся старая карта
+            import inspect
+            jass += hashlib.sha1(inspect.getsource(self.patch).encode()).hexdigest()[:8]
         extra = f"ltd:{jass}:{self.patch_tag}:{self.agent_slot}:{self.agent_player}:{tuple(self.computer_slots)}:{Path(self.map).stat().st_size}"
         return hashlib.sha1((base + extra).encode()).hexdigest()[:12]
 

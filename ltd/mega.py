@@ -17,7 +17,8 @@ MEGA_MAP = Path.home() / "wc3" / "maps-dl" / "mega343" / "mega.w3x"
 # Номера событий блока состояния (поля a, b, c)
 EV_LEVEL = 200  # a=номер волны (nv), b=биты: 1 — волна идёт (Hv), 2 — партия кончилась (Ev), c=секунд до волны (Xv)
 EV_ECON = 201  # a=игрок, b=доход (ax), c=стоимость построенного (qo)
-EV_ROLL = 202  # a=игрок, b=уровень 1–6, c=код юнита, который разрешён игроку на этом уровне (0 — никакой)
+EV_ROLL = 202  # a=уровень 1–6, b=код юнита, выпавшего игроку на этом уровне (0 — никакой), c=сколько его ещё
+# можно построить (999 — без ограничения: режим -ph; в режиме -pr это остаток на текущий раунд)
 EV_WINNER = 203  # a=номер игрока-победителя (8 или 9: король его команды устоял)
 EV_LEAKS = 204  # a=игрок, b=сколько крипов он пропустил за партию (Qo), c=сколько убил (av)
 
@@ -33,6 +34,7 @@ integer ltd_win = -1
 integer ltd_leak = -1
 integer ltd_kill = -1
 integer array ltd_roll
+integer array ltd_left
 integer array ltd_force
 boolean ltd_forced = false
 """
@@ -53,6 +55,36 @@ function LTD_Tier takes integer t, integer i returns integer
     return vr[i]
 endfunction
 
+function LTD_PrUnit takes integer t, integer k returns integer
+    if t == 1 then
+        return ca[k]
+    elseif t == 2 then
+        return Ca[k]
+    elseif t == 3 then
+        return da[k]
+    elseif t == 4 then
+        return Da[k]
+    elseif t == 5 then
+        return Fa[k]
+    endif
+    return fa[k]
+endfunction
+
+function LTD_PrLeft takes integer t, integer k returns integer
+    if t == 1 then
+        return ga[k]
+    elseif t == 2 then
+        return ha[k]
+    elseif t == 3 then
+        return Ha[k]
+    elseif t == 4 then
+        return ja[k]
+    elseif t == 5 then
+        return Ja[k]
+    endif
+    return Ga[k]
+endfunction
+
 function LTD_Tick takes nothing returns nothing
     local integer p = %d
     local player pl = Player(p)
@@ -61,6 +93,7 @@ function LTD_Tick takes nothing returns nothing
     local integer t = 1
     local integer i
     local integer uc
+    local integer left
     if Hv then
         set flags = 1
     endif
@@ -83,7 +116,7 @@ function LTD_Tick takes nothing returns nothing
         set ltd_kill = av[p + 1]
         call W3S_Ev(204, p, ltd_leak, ltd_kill)
     endif
-    if not ltd_forced and rem > 0 then
+    if not ltd_forced and rem > 0 and not Na then
         // the map has dealt its units (the first countdown is running): replace them with the forced ones
         set ltd_forced = true
         loop
@@ -106,18 +139,29 @@ function LTD_Tick takes nothing returns nothing
     endif
     loop
         exitwhen t > 6
-        set uc = 0
-        set i = 1
-        loop
-            exitwhen i > Wo[t]
-            if GetPlayerTechMaxAllowed(pl, LTD_Tier(t, i)) != 0 then
-                set uc = LTD_Tier(t, i)
+        if Na then
+            // -pr: the unit dealt for this round and how many of it may still be built
+            set uc = LTD_PrUnit(t, p + 1)
+            set left = LTD_PrLeft(t, p + 1)
+            if left < 0 then
+                set left = 0
             endif
-            set i = i + 1
-        endloop
-        if uc != ltd_roll[t] then
+        else
+            set uc = 0
+            set left = 999
+            set i = 1
+            loop
+                exitwhen i > Wo[t]
+                if GetPlayerTechMaxAllowed(pl, LTD_Tier(t, i)) != 0 then
+                    set uc = LTD_Tier(t, i)
+                endif
+                set i = i + 1
+            endloop
+        endif
+        if uc != ltd_roll[t] or left != ltd_left[t] then
             set ltd_roll[t] = uc
-            call W3S_Ev(202, p, t, uc)
+            set ltd_left[t] = left
+            call W3S_Ev(202, t, uc, left)
         endif
         set t = t + 1
     endloop
@@ -142,16 +186,34 @@ def state_jass(player: int = 1, force_roll: tuple[str | None, ...] = ()) -> Extr
     return ExtraJass(_STATE_GLOBALS, _STATE_FUNCTIONS % (player, force), "LTD_Init")
 
 
+def _reroll_patch(script: str) -> str:
+    """Режим -pr вместо режима по умолчанию -ph. Когда режим никто не ввёл, карта сама запускает триггер
+    режима -ph (EA) из функции HT; подменяем его на триггер режима -pr (VA)."""
+    old, new = "call TriggerExecute(EA)", "call TriggerExecute(VA)"
+    if script.count(old) != 1:
+        raise ValueError(f"в скрипте карты не найдено место выбора режима по умолчанию: {old}")
+    return script.replace(old, new)
+
+
 def mega_setup(step_seconds: float = 0.5, draw: bool = False, force_roll: tuple[str | None, ...] = (),
-               **kw) -> LegionSetup:
-    """Партия на Mega 3.43d7 за пророка (режим по умолчанию -ph), человек — игрок 1.
+               reroll: bool | None = None, **kw) -> LegionSetup:
+    """Партия на Mega 3.43d7 за пророка, человек — игрок 1.
+
+    `reroll=True` (по умолчанию) — режим -pr: перед каждой волной пророку выпадают новые шесть юнитов, и каждый
+    можно построить (волна / 10) + 1 раз. `reroll=False` — режим -ph: один набор на партию, без ограничения
+    числа; `force_roll` задаёт этот набор и потому включает -ph.
 
     Шаг игры 0,5 с — проверенный (годится и 1,0). При шаге 0,25 с ожидания в скрипте карты
     (TriggerSleepAction) растягиваются в 10–20 раз: пауза после волны длится около 30 с вместо 3.
     """
+    if reroll is None:
+        reroll = not force_roll
+    if reroll and force_roll:
+        raise ValueError("force_roll работает только в режиме -ph (reroll=False)")
     kw.setdefault("map", str(MEGA_MAP))
     kw.setdefault("launch_timeout", 60)
     kw.setdefault("fog", False)
-    setup = LegionSetup(step_seconds=step_seconds, draw=draw, patch_tag="mega343", **kw)
+    setup = LegionSetup(step_seconds=step_seconds, draw=draw, patch=_reroll_patch if reroll else None,
+                        patch_tag="mega343pr" if reroll else "mega343", **kw)
     setup.extra = state_jass(setup.agent_player, force_roll)
     return setup

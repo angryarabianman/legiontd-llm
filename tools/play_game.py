@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Честная партия за пророка от начала до конца простым ботом — проверка симулятора целиком.
 
-    cd ~/Projects/warcraftsim && .venv/bin/python ~/Projects/legiontd-llm/tools/play_game.py [имя партии]
+    cd ~/Projects/warcraftsim && .venv/bin/python ~/Projects/legiontd-llm/tools/play_game.py [имя партии] [ph]
 
+По умолчанию режим -pr (новые юниты каждую волну), с аргументом ph — один набор на партию.
 Без отладочных ресурсов: только действия Match. Бот — не стратегия, а нагрузка на обвязку: в каждую
 паузу растит добычу и предел еды, остальное золото тратит на самого дорогого доступного бойца
 и улучшения. Печатает итог каждой волны; код возврата 0, если партия дошла до конца игры без
@@ -68,7 +69,7 @@ def main() -> int:
     name = sys.argv[1] if len(sys.argv) > 1 else "play"
     t0 = time.time()
     reasons: Counter = Counter()
-    with legion_game(mega_setup(), name=name, timeout=120) as g:
+    with legion_game(mega_setup(reroll="ph" not in sys.argv[2:]), name=name, timeout=120) as g:
         m = start_match(g)
         s = m.state
         print("выпали:", ", ".join(f"{UNITS[c]['name']} ({UNITS[c]['gold']})" for c in m.rolled()), flush=True)

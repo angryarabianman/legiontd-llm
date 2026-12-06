@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import functools
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -39,7 +40,7 @@ class Result:
     ok: bool
     # "" при успехе. Отказы до приказа: "over" (партия кончилась), "wave" (идёт волна), "bad_cell",
     # "occupied", "empty" (в клетке нет бойца), "constructing" (боец ещё строится: 5 с), "infected" (на бойце
-    # уже есть насадка), "not_rolled", "bad_upgrade", "bad_code", "no_gold",
+    # уже есть насадка), "not_rolled", "used_up" (в режиме -pr юнит на этот раунд уже построен положенное число раз), "bad_upgrade", "bad_code", "no_gold",
     # "no_lumber", "no_food", "max" (достигнут предел), "busy" (здание занято: ратуша не продаёт улучшения
     # короля, пока обучает или исследует; одно исследование нельзя заказать дважды подряд). После приказа: "rejected" (игра не приняла приказ
     # по неизвестной причине), "timeout", "misplaced" (здание встало не в ту клетку).
@@ -63,7 +64,8 @@ class State:
     value: int = 0  # стоимость построенных бойцов по счёту карты
     leaks: int = 0  # пропущено крипов за партию
     kills: int = 0
-    rolled: dict[int, str | None] = field(default_factory=dict)  # уровень 1–6 -> код разрешённого юнита
+    rolled: dict[int, str | None] = field(default_factory=dict)  # уровень 1–6 -> код выпавшего юнита
+    left: dict[int, int] = field(default_factory=dict)  # уровень 1–6 -> сколько его ещё можно построить (999 — сколько угодно)
 
 
 @dataclass(frozen=True)
@@ -75,6 +77,18 @@ class WaveReport:
     gold: int  # изменение золота от начала волны до её конца (награды и доход)
     king_hp: tuple[int, int]  # здоровье своего короля до и после
     over: bool
+
+
+def _logged(name: str):
+    """Записывать вызов действия и его итог в `Match.log`: (имя, аргументы, Result)."""
+    def wrap(fn):
+        @functools.wraps(fn)
+        def run(self, *args, **kw):
+            res = fn(self, *args, **kw)
+            self.log.append((name, args, res))
+            return res
+        return run
+    return wrap
 
 
 class Match:
@@ -91,6 +105,7 @@ class Match:
         self.queue: dict[int, int] = {}  # id здания -> сколько заказов (обучение, исследования) ещё не готово
         self.researching: set[str] = set()  # коды исследований, которые сейчас в очереди
         self.infected: set[int] = set()  # id бойцов с насадкой (Parasite)
+        self.log: list[tuple[str, tuple, Result]] = []  # все вызванные действия по порядку (см. ltd/record.py)
         self._last_units: dict[int, object] = {}
         self._absorb(obs)
 
@@ -104,8 +119,9 @@ class Match:
                 s.level, s.in_wave, s.over, s.next_wave_in = e.a, bool(e.b & 1), bool(e.b & 2), e.c
             elif e.kind == EV_ECON and e.a == self.player:
                 s.income, s.value = e.b, e.c
-            elif e.kind == EV_ROLL and e.a == self.player:
-                s.rolled[e.b] = rawcode(e.c) if e.c else None
+            elif e.kind == EV_ROLL:
+                s.rolled[e.a] = rawcode(e.b) if e.b else None
+                s.left[e.a] = e.c
             elif e.kind == EV_WINNER:
                 s.over, s.winner = True, e.a
             elif e.kind == EV_LEAKS and e.a == self.player:
@@ -168,6 +184,11 @@ class Match:
         """Шесть юнитов, выпавших пророку, по уровням (пусто, пока карта их не выдала)."""
         codes = tuple(self.state.rolled.get(t) for t in range(1, 7))
         return codes if all(codes) else ()
+
+    def left(self, code: str) -> int:
+        """Сколько раз ещё можно построить выпавшего юнита: 999 — без ограничения (режим -ph); в режиме -pr —
+        остаток на этот раунд (каждого юнита дают (волна / 10) + 1 штук). 0 — юнит не выпал или кончился."""
+        return next((self.state.left.get(t, 0) for t, c in self.state.rolled.items() if c == code), 0)
 
     def ready(self) -> bool:
         return bool(self.builder and self.unit(self.builder) and self.rolled())
@@ -250,6 +271,8 @@ class Match:
             return "bad_cell"
         if code not in self.rolled():
             return "not_rolled"
+        if self.left(code) <= 0:
+            return "used_up"
         if UNITS[code]["attach"]:  # насадка ставится на своего достроенного бойца без насадки
             host = self.fighters().get((col, row))
             if host is None:
@@ -262,6 +285,7 @@ class Match:
             return "occupied"
         return self._afford(UNITS[code]["gold"], food=UNITS[code]["food"])
 
+    @_logged("build")
     def build(self, code: str, col: int, row: int, timeout: float = 15.0) -> Result:
         """Поставить выпавшего юнита `code` в клетку и дождаться начала стройки (боец готов через 5 с).
 
@@ -309,6 +333,7 @@ class Match:
             return "bad_upgrade"
         return self._afford(UNITS[code]["gold"], food=UNITS[code]["food"] - current["food"])
 
+    @_logged("upgrade")
     def upgrade(self, col: int, row: int, code: str, timeout: float = 10.0) -> Result:
         """Улучшить бойца в клетке до `code` (один из `UNITS[код]["upgrades"]`). id бойца сохраняется."""
         reason = self.can_upgrade(col, row, code)
@@ -323,6 +348,7 @@ class Match:
             return Result(False, "timeout", uid, self.gold - gold0)
         return Result(True, "", uid, self.gold - gold0)
 
+    @_logged("sell")
     def sell(self, col: int, row: int) -> Result:
         """Продать бойца за его стоимость (`UNITS[код]["value"]`): 100%, если построен в эту паузу, иначе 50%
         (и тогда нужно два приказа подряд). Насадка продаётся вместе с бойцом."""
@@ -378,6 +404,7 @@ class Match:
     def workers(self) -> int:
         return len(self.own(WORKER))
 
+    @_logged("worker")
     def train_worker(self) -> Result:
         """Нанять рабочего (добывает дерево сам). Не больше 7; обучение занимает 22 с и идёт в очереди ратуши."""
         w = ECON["worker"]
@@ -396,6 +423,7 @@ class Match:
             return None
         return r["gold"][0] + r["gold"][1] * level, r["lumber"][0] + r["lumber"][1] * level
 
+    @_logged("research")
     def research(self, name: str) -> Result:
         """Заказать исследование: "food" (+8 к пределу еды), "lumber_1" и "lumber_2" (добыча дерева).
 
@@ -419,6 +447,7 @@ class Match:
             self.researching.add(r["code"])
         return res
 
+    @_logged("king")
     def upgrade_king(self, code: str) -> Result:
         """Улучшение короля за дерево (u008 здоровье, u009 атака, u00A восстановление): +3 к доходу.
 
@@ -431,6 +460,7 @@ class Match:
             return Result(False, "busy")
         return self._order_at(k["at"], code, 0, k["lumber"], 0, queued=False)
 
+    @_logged("merc")
     def buy_mercenary(self, code: str) -> Result:
         """Купить наёмника за дерево: прибавляет доход. Наёмник уходит к противнику."""
         m = UNITS.get(code)

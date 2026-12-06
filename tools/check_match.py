@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Проверка симулятора в игре: все действия пророка, отказы, волна, конец партии, перезапуск.
+"""Проверка симулятора в игре: все действия пророка, отказы, волна, конец партии, перезапуск, режим -pr.
 
     cd ~/Projects/warcraftsim && .venv/bin/python ~/Projects/legiontd-llm/tools/check_match.py
 
@@ -158,6 +158,23 @@ def restart() -> None:
         check("новая партия после конца прежней: случайные юниты по одному с уровня", m.state.level == 0
               and m.gold == 300 and len(rolled) == 6 and all(c in PROPHET_TIERS[i] for i, c in enumerate(rolled)),
               f"{time.time() - t0:.0f} с до первого хода")
+        # --- режим -pr (по умолчанию): набор меняется каждую волну, каждого юнита — по одному
+        check("-pr: каждого юнита можно построить один раз", all(m.left(c) == 1 for c in rolled),
+              [m.left(c) for c in rolled])
+        c = next(c for c in rolled if not UNITS[c]["attach"] and UNITS[c]["gold"] <= 150)
+        r = m.build(c, 4, 6)
+        check("-pr: постройка, остаток 0", r.ok and m.left(c) == 0, (r, m.left(c)))
+        check("-pr: отказ — юнит на этот раунд кончился", m.build(c, 5, 6).reason == "used_up")
+        m.run(UNITS[c]["build_seconds"] + 1)
+        sr = m.sell(4, 6)
+        m.run(1)
+        check("-pr: продажа возвращает право на постройку", sr.ok and m.left(c) == 1, (sr, m.left(c)))
+        check("-pr: построен снова", bool(m.build(c, 4, 6)))
+        m.play_wave()
+        new = m.rolled()
+        check("-pr: после волны новый набор, снова по одному", new != rolled and len(new) == 6
+              and all(x in PROPHET_TIERS[i] for i, x in enumerate(new)) and all(m.left(x) == 1 for x in new), new)
+        check("-pr: боец прошлого набора остался на поле", m.fighters().get((4, 6), (0, ""))[1] == c)
 
 
 def main() -> int:
