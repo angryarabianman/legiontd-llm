@@ -61,3 +61,16 @@ Legion TD по сути пошаговая: строить можно тольк
 - `ltd/` — код: запуск игры, партия, сетка полосы, запись, словарь, боты.
 
 Файлы игры, карты, корпус и модели в репозиторий не входят (см. `.gitignore`).
+
+## Благодарности
+
+Проект построен на [warcraftsim](https://github.com/RobinKa/warcraftsim) Робина Калова: он запускает Warcraft III под Wine, шагает игру из Python и передаёт приказы.
+
+```bibtex
+@software{kahlow2026warcraftsim,
+  author = {Kahlow, Robin},
+  title  = {{warcraftsim} - {Self-play} reinforcement learning in {Warcraft III}},
+  year   = {2026},
+  url    = {https://github.com/RobinKa/warcraftsim}
+}
+```
