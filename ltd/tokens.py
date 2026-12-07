@@ -6,7 +6,7 @@
     { WAVE n  GOLD n  LUMBER n  FOOD n  CAP n  INCOME n  KING n  WORKERS n  LUMLVL n  [EXTRA n]
       ROLL u u u u u u
       BOARD { u Cc Rr [INF] }   IN { u }
-      ACT { действие }  GO
+      [GOAL Gk]  ACT { действие }  GO
       KILLS n  LEAKS n  GAIN n  KING n }
     WIN | LOSE | CUT
 
@@ -18,6 +18,9 @@
   на партию и без ограничения.
 - В токены идут только выполненные действия; отказы остаются в сырой записи.
 - IN (наёмники противника) и EXTRA (лишние крипы) — поля под следующие ступени, пока пустые.
+- GOAL Gk — цель хода: какой долей пропущенных крипов кончилась эта волна (G0 — ни одного, G1 — до 10%,
+  G2 — до 30%, G3 — до 60%, G4 — больше). В обучающих данных берётся из итога волны, так что модель учится
+  связи «цель -> ход»; при игре подставляется нужная цель (обычно G0). Стоит после состояния, перед ACT.
 - CUT — запись оборвана (партия не доиграна).
 
 Словарь фиксирован данными карты (ltd/data/mega.json): порядок токенов менять нельзя, только дописывать в конец.
@@ -38,13 +41,24 @@ COLS = [f"C{i}" for i in range(_LANE.cols)]
 ROWS = [f"R{i}" for i in range(_LANE.rows)]
 UNIT_TOKENS = [f"U_{c}" for c in sorted(UNITS)] + [f"U_{c}" for c in sorted(ECON["king_upgrades"])]
 
-VOCAB: list[str] = SPECIAL + FIELDS + VERBS + DIGITS + COLS + ROWS + UNIT_TOKENS
+GOALS = [f"G{i}" for i in range(5)]
+GOAL_SHARES = (0.0, 0.1, 0.3, 0.6)  # верхние границы доли пропущенных крипов для G0..G3; больше — G4
+_WAVE_COUNT = {w["level"]: w["count"] for w in DATA["waves"]}
+
+# дописано в конец 2026-12-06 (порядок прежних токенов не менялся)
+VOCAB: list[str] = SPECIAL + FIELDS + VERBS + DIGITS + COLS + ROWS + UNIT_TOKENS + ["GOAL"] + GOALS
 ID = {t: i for i, t in enumerate(VOCAB)}
 assert len(ID) == len(VOCAB)
 
 _RESEARCH = {"food": "RES_FOOD", "lumber_1": "RES_LUM1", "lumber_2": "RES_LUM2"}
 _RESEARCH_BACK = {v: k for k, v in _RESEARCH.items()}
 _STATE_FIELDS = ("WAVE", "GOLD", "LUMBER", "FOOD", "CAP", "INCOME", "KING", "WORKERS", "LUMLVL")
+
+
+def goal_of(level: int, leaks: int, extra: int = 0) -> int:
+    """Номер цели 0..4 по итогу волны: какая доля её крипов пропущена."""
+    share = leaks / max(1, _WAVE_COUNT.get(level, 1) + extra)
+    return next((i for i, top in enumerate(GOAL_SHARES) if share <= top), len(GOAL_SHARES))
 
 
 def _num(n: int) -> list[str]:
@@ -74,8 +88,9 @@ def encode_action(a) -> list[str]:
     raise ValueError(f"неизвестное действие {a}")
 
 
-def encode_state(state: dict) -> list[str]:
-    """Состояние на начало паузы: от WAVE до ACT включительно (после него модель пишет ход)."""
+def encode_state(state: dict, goal: int | None = None) -> list[str]:
+    """Состояние на начало паузы: от WAVE до ACT включительно (после него модель пишет ход).
+    `goal` — цель хода 0..4 (см. goal_of); при игре обычно 0: «не пропустить никого»."""
     values = (state["wave"], state["gold"], state["lumber"], state["food"][0], state["food"][1], state["income"],
               state["king"], state["workers"], state["lumber_level"])
     out = []
@@ -86,18 +101,24 @@ def encode_state(state: dict) -> list[str]:
     out += ["ROLL", *(f"U_{c}" for c, _ in state["roll"]), "BOARD"]
     for col, row, code, infected in sorted(state["board"]):
         out += [f"U_{code}", *_cell(col, row)] + (["INF"] if infected else [])
-    out += ["IN", *(f"U_{c}" for c in state.get("incoming", ())), "ACT"]
-    return out
+    out += ["IN", *(f"U_{c}" for c in state.get("incoming", ()))]
+    if goal is not None:
+        out += ["GOAL", GOALS[goal]]
+    return out + ["ACT"]
 
 
-def encode(game: dict) -> list[str]:
+def encode(game: dict, goals=True) -> list[str]:
+    """Партия в токены. `goals` — писать перед каждым ходом цель, взятую из итога его волны: True / False для
+    всей партии или список по паузам (при обучении часть целей убирают, чтобы модель умела ходить и предсказывать
+    итог и без подсказки)."""
     out = ["GAME", game["mode"].upper()]
-    for p in game["pauses"]:
-        out += encode_state(p["state"])
+    for i, p in enumerate(game["pauses"]):
+        s, w = p["state"], p["wave"]
+        with_goal = goals if isinstance(goals, bool) else goals[i]
+        out += encode_state(s, goal_of(s["wave"], w["leaks"], s.get("extra", 0)) if with_goal else None)
         for a in p["actions"]:
             if a["ok"]:
                 out += encode_action(a["a"])
-        w = p["wave"]
         out += ["GO", "KILLS", *_num(w["kills"]), "LEAKS", *_num(w["leaks"]), "GAIN", *_num(w["gold"]),
                 "KING", *_num(w["king"][1])]
     winner = game.get("winner")
@@ -209,6 +230,10 @@ def decode(tokens) -> dict:
         r.take("IN")
         while r.peek().startswith("U_"):
             state["incoming"].append(r.unit())
+        if r.peek() == "GOAL":
+            r.take()
+            if r.take() not in GOALS:
+                raise FormatError(f"позиция {r.i - 1}: после GOAL ожидалась цель G0..G4")
         r.take("ACT")
         actions = _read_actions(r)
         r.take("GO")
@@ -253,4 +278,4 @@ def replay_board(board: list[list], actions: list[list]) -> list[list]:
 
 
 __all__ = ["VOCAB", "ID", "encode", "encode_state", "encode_action", "decode", "decode_actions", "ids", "reduced",
-           "replay_board", "FormatError", "DATA"]
+           "replay_board", "goal_of", "GOALS", "FormatError", "DATA"]

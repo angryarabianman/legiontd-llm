@@ -8,7 +8,9 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
+from typing import Callable
 
 from .sim import ExtraJass, LegionSetup
 
@@ -186,22 +188,63 @@ def state_jass(player: int = 1, force_roll: tuple[str | None, ...] = ()) -> Extr
     return ExtraJass(_STATE_GLOBALS, _STATE_FUNCTIONS % (player, force), "LTD_Init")
 
 
-def _reroll_patch(script: str) -> str:
-    """Режим -pr вместо режима по умолчанию -ph. Когда режим никто не ввёл, карта сама запускает триггер
-    режима -ph (EA) из функции HT; подменяем его на триггер режима -pr (VA)."""
-    old, new = "call TriggerExecute(EA)", "call TriggerExecute(VA)"
-    if script.count(old) != 1:
-        raise ValueError(f"в скрипте карты не найдено место выбора режима по умолчанию: {old}")
-    return script.replace(old, new)
+def _reroll_patch(seed: int = 0) -> Callable[[str], str]:
+    def patch(script: str) -> str:
+        """Режим -pr вместо режима по умолчанию -ph. Когда режим никто не ввёл, карта сама запускает триггер
+        режима -ph (EA) из функции HT; подменяем его на триггер режима -pr (VA).
+
+        С зерном — ещё и закрепляем выпадающие юниты: функция GU (раздача юнитов игроку перед волной в -pr)
+        начинает с SetRandomSeed(зерно, волна, игрок). Одного зерна в начале партии мало: бой идёт от запуска
+        к запуску чуть по-разному (ожидания в скрипте карты привязаны к реальному времени) и к следующей
+        раздаче тратит разное число случайных чисел.
+        """
+        old, new = "call TriggerExecute(EA)", "call TriggerExecute(VA)"
+        if script.count(old) != 1:
+            raise ValueError(f"в скрипте карты не найдено место выбора режима по умолчанию: {old}")
+        script = script.replace(old, new)
+        if seed:
+            head = re.compile(r"(function GU takes nothing returns nothing[\r\n]+local integer i=0[\r\n]+set bo=false)([\r\n])")
+            script, n = head.subn(lambda m: f"{m.group(1)}{m.group(2)}call SetRandomSeed({int(seed)}+nv*1009+"
+                                            f"GetPlayerId(hv)*31){m.group(2)}", script)
+            if n != 1:
+                raise ValueError("в скрипте карты не найдена функция раздачи юнитов режима -pr (GU)")
+        return script
+    return patch
+
+
+def _no_arena_patch(script: str) -> str:
+    """Без арены: условие «после волны 10 или 20 — арена» в конце волны (функция zH) всегда ложно, и карта
+    идёт по обычной ветке — пауза и следующая волна."""
+    head = re.compile(r"(function zH takes nothing returns boolean[\r\n]+)return\(nv==\$A\)or\(nv==20\)")
+    script, n = head.subn(lambda m: m.group(1) + "return false", script)
+    if n != 1:
+        raise ValueError("в скрипте карты не найдено условие арены (zH)")
+    return script
+
+
+def _chain(patches: list[Callable[[str], str]]) -> Callable[[str], str]:
+    def patch(script: str) -> str:
+        for p in patches:
+            script = p(script)
+        return script
+    return patch
 
 
 def mega_setup(step_seconds: float = 0.5, draw: bool = False, force_roll: tuple[str | None, ...] = (),
-               reroll: bool | None = None, **kw) -> LegionSetup:
+               reroll: bool | None = None, seed: int = 0, arena: bool = True, **kw) -> LegionSetup:
     """Партия на Mega 3.43d7 за пророка, человек — игрок 1.
 
     `reroll=True` (по умолчанию) — режим -pr: перед каждой волной пророку выпадают новые шесть юнитов, и каждый
     можно построить (волна / 10) + 1 раз. `reroll=False` — режим -ph: один набор на партию, без ограничения
     числа; `force_roll` задаёт этот набор и потому включает -ph.
+
+    `seed` — зерно случайности (0 — своё в каждой партии). С зерном в двух партиях выпадают одни и те же юниты
+    (в -pr — перед каждой волной), но бой повторяется не в точности: итог волны может немного отличаться.
+    Карта с зерном собирается и кэшируется отдельно (2 МБ на зерно).
+
+    `arena=False` — без арены после волн 10 и 20: за ними сразу идёт обычная пауза перед следующей волной.
+    В одиночной партии арена — бой с боссом арены, у сильной армии он часто не кончается, и партия обрывается
+    (8 партий из 14 на 2026-12-07). Золота за арену тогда нет; двойное золото за волны 10 и 20 остаётся.
 
     Шаг игры 0,5 с — проверенный (годится и 1,0). При шаге 0,25 с ожидания в скрипте карты
     (TriggerSleepAction) растягиваются в 10–20 раз: пауза после волны длится около 30 с вместо 3.
@@ -213,7 +256,9 @@ def mega_setup(step_seconds: float = 0.5, draw: bool = False, force_roll: tuple[
     kw.setdefault("map", str(MEGA_MAP))
     kw.setdefault("launch_timeout", 60)
     kw.setdefault("fog", False)
-    setup = LegionSetup(step_seconds=step_seconds, draw=draw, patch=_reroll_patch if reroll else None,
-                        patch_tag="mega343pr" if reroll else "mega343", **kw)
+    patches = ([_reroll_patch(seed)] if reroll else []) + ([] if arena else [_no_arena_patch])
+    setup = LegionSetup(step_seconds=step_seconds, draw=draw, patch=(patches[0] if len(patches) == 1 else _chain(patches)) if patches else None,
+                        patch_tag=("mega343pr" if reroll else "mega343") + ("" if arena else "-noarena"), seed=seed,
+                        arena=arena, **kw)
     setup.extra = state_jass(setup.agent_player, force_roll)
     return setup

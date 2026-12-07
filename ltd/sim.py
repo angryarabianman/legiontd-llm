@@ -48,11 +48,15 @@ class ExtraJass:
     init: str
 
 
-def inject_custom(script: str, cfg: HarnessConfig, extra: ExtraJass | None = None) -> str:
-    """Скрипт карты с вшитой полной обвязкой (w3sim.j), без «мили»-замен."""
+def inject_custom(script: str, cfg: HarnessConfig, extra: ExtraJass | None = None, seed: int = 0) -> str:
+    """Скрипт карты с вшитой полной обвязкой (w3sim.j), без «мили»-замен.
+
+    `seed` — зерно случайности игры: ставится в конце main, до первых случайных решений карты (юниты пророка
+    выпадают на 18-й секунде). Две партии с одним зерном и одинаковыми приказами идут одинаково.
+    """
     j = script.replace("\r\n", "\n")
     glob, body = _split_harness(harness_source(), cfg)
-    start = 'call ExecuteFunc("W3S_Init")\n'
+    start = (f"call SetRandomSeed({int(seed)})\n" if seed else "") + 'call ExecuteFunc("W3S_Init")\n'
     if extra is not None:
         glob += extra.globals.strip("\n") + "\n"
         body += "\n" + extra.functions.strip("\n") + "\n"
@@ -82,7 +86,7 @@ def inject_custom(script: str, cfg: HarnessConfig, extra: ExtraJass | None = Non
 
 
 def build_custom_map(source: Path, dest: Path, cfg: HarnessConfig, patch: ScriptPatch | None = None,
-                     check: bool = True, extra: ExtraJass | None = None) -> Path:
+                     check: bool = True, extra: ExtraJass | None = None, seed: int = 0) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(f".{dest.name}.{os.getpid()}.{threading.get_ident()}.tmp")  # карту могут собирать сразу несколько потоков
     shutil.copyfile(source, tmp)
@@ -94,7 +98,7 @@ def build_custom_map(source: Path, dest: Path, cfg: HarnessConfig, patch: Script
             script = m.read(name).decode("latin-1").replace("\r\n", "\n")
         if patch is not None:
             script = patch(script)
-        out = inject_custom(script, cfg, extra)
+        out = inject_custom(script, cfg, extra, seed)
         if check:
             pjass_check(out.replace("\r", "\n"))  # в сжатых скриптах встречается одиночный \r как перевод строки
         data = out.replace("\n", "\r\n").encode("latin-1")
@@ -126,6 +130,7 @@ class LegionSetup(GameSetup):
     patch_tag: str = ""
     pjass: bool = True
     extra: ExtraJass | None = None  # свой JASS рядом с обвязкой (для Mega — ltd.mega.STATE_JASS)
+    arena: bool = True  # карта проводит арену после волн 10 и 20 (False — отключена правкой, см. ltd.mega)
 
     def __post_init__(self):
         self.map = str(self.map if Path(self.map).exists() else DEFAULT_MAP)
@@ -157,14 +162,14 @@ class LegionSetup(GameSetup):
         if self.patch is not None:  # текст правки скрипта тоже в ключе: иначе после её изменения берётся старая карта
             import inspect
             jass += hashlib.sha1(inspect.getsource(self.patch).encode()).hexdigest()[:8]
-        extra = f"ltd:{jass}:{self.patch_tag}:{self.agent_slot}:{self.agent_player}:{tuple(self.computer_slots)}:{Path(self.map).stat().st_size}"
+        extra = f"ltd:{jass}:{self.seed}:{self.patch_tag}:{self.agent_slot}:{self.agent_player}:{tuple(self.computer_slots)}:{Path(self.map).stat().st_size}"
         return hashlib.sha1((base + extra).encode()).hexdigest()[:12]
 
     def ensure_map(self) -> Path:
         cached = paths.CACHE_DIR / "maps" / f"{self.map_key()}.w3x"
         if not cached.exists():
             build_custom_map(Path(self.map), cached, self.harness_config(), self.patch, check=self.pjass,
-                             extra=self.extra)
+                             extra=self.extra, seed=self.seed)
         return cached
 
 

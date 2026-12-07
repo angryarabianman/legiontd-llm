@@ -23,7 +23,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .match import DATA, ECON, Match, Result, WaveReport
+from .match import ARENA_AFTER, DATA, ECON, Match, Result, WaveReport
 
 ACTIONS = {"build": "build", "upgrade": "upgrade", "sell": "sell", "worker": "train_worker",
            "research": "research", "king": "upgrade_king", "merc": "buy_mercenary"}
@@ -67,8 +67,12 @@ class Recorder:
         self._seen = len(m.log)
         self._state = snapshot(m)
 
-    def play_wave(self) -> WaveReport:
-        """Сыграть волну и закрыть паузу: действия, сделанные с прошлой волны, уходят в запись."""
+    def play_wave(self, arena: bool = True) -> WaveReport:
+        """Сыграть волну и закрыть паузу: действия, сделанные с прошлой волны, уходят в запись.
+
+        `arena` — пройти и арену после волн 10 и 20 (нужно, только если партия продолжается): золото за неё
+        прибавляется к итогу волны, состояние следующей паузы снимается после арены.
+        """
         m = self.m
         rep = m.play_wave()
         actions = [{"a": [name, *args], "ok": res.ok, "reason": res.reason, "gold": res.gold, "lumber": res.lumber}
@@ -79,6 +83,10 @@ class Recorder:
             "wave": {"level": rep.level, "seconds": round(rep.seconds, 1), "kills": rep.kills, "leaks": rep.leaks,
                      "gold": rep.gold, "king": list(rep.king_hp), "over": rep.over},
         })
+        if arena and rep.level in ARENA_AFTER and not m.state.over and not m.stuck:
+            gold = m.gold
+            m.pass_arena()
+            self.game["pauses"][-1]["wave"]["gold"] += m.gold - gold
         self._state = snapshot(m)
         self.game["winner"], self.game["seconds"] = m.state.winner, round(m.seconds, 1)
         return rep

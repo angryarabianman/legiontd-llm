@@ -32,6 +32,7 @@ TOWN, FARM, BARRACKS, ADV_BARRACKS, WORKER, KING = "h023", "h024", "n011", "h05D
 # Служебный юнит игрока, который карта держит только между волнами: он — требование (Requires) для постройки,
 # улучшения и продажи бойцов. С началом волны карта заменяет его на u00D.
 BUILD_PERMIT = "u004"
+ARENA_AFTER = (10, 20)  # после этих волн карта проводит арену (в скрипте: nv == 10 or nv == 20)
 LAST_SECONDS = 2  # за столько секунд до волны ходы с бойцами уже не начинаем: строитель может не успеть дойти
 
 
@@ -480,11 +481,9 @@ class Match:
             self.step()
         return False
 
-    def play_wave(self, timeout: float = 600.0) -> WaveReport:
-        """Дождаться начала волны и её конца; вернуть итог."""
-        self.wait_wave()
+    def _phase_end(self, timeout: float) -> None:
+        """Дождаться конца идущей волны (или арены) и начала следующей паузы."""
         s = self.state
-        level, t0, leaks0, kills0, gold0, hp0 = s.level, self.seconds, s.leaks, s.kills, self.gold, self.king_hp()
         for _ in range(int(timeout / self.dt) + 1):
             if s.over or not s.in_wave:
                 break
@@ -495,8 +494,47 @@ class Match:
             if s.over or (s.next_wave_in > 0 and self.own(BUILD_PERMIT)):
                 break
             self.step()
+        # Награда иногда приходит на секунду-другую позже отсчёта (при загруженном процессоре ожидания в скрипте
+        # карты растягиваются): ждём, пока золото перестанет меняться, иначе состояние паузы снимется без неё.
+        gold, calm = self.gold, 0
+        for _ in range(int(8 / self.dt)):
+            if s.over or calm >= 3:
+                break
+            self.step()
+            calm = calm + 1 if self.gold == gold else 0
+            gold = self.gold
+
+    stuck = ""  # "wave" — волна не кончилась за отведённое время, "arena" — арена не кончилась; иначе ""
+
+    def play_wave(self, timeout: float = 600.0) -> WaveReport:
+        """Дождаться начала волны и её конца; вернуть итог. Арену после волн 10 и 20 проходит `pass_arena`."""
+        self.wait_wave()
+        s = self.state
+        level, t0, leaks0, kills0, gold0, hp0 = s.level, self.seconds, s.leaks, s.kills, self.gold, self.king_hp()
+        self._phase_end(timeout)
+        if s.in_wave and not s.over:
+            self.stuck = "wave"
         return WaveReport(level, self.seconds - t0, s.leaks - leaks0, s.kills - kills0, self.gold - gold0,
                           (hp0, self.king_hp()), s.over)
+
+
+    def pass_arena(self, timeout: float = 600.0) -> bool:
+        """После волн 10 и 20 карта проводит «арену»: короткая пауза, бой бойцов команды с боссом арены, снова
+        пауза — и только потом следующая волна. Метод пропускает первую паузу и арену; ходить нужно после него.
+
+        False — арена не кончилась за `timeout` секунд (у сильной армии в одиночной игре так бывает часто:
+        2 партии из 3); играть дальше тогда нельзя, `stuck` = "arena".
+        """
+        s = self.state
+        if s.level not in ARENA_AFTER or s.over or s.in_wave or not getattr(self.game.setup, "arena", True):
+            return not s.in_wave
+        level = s.level
+        if self.wait_wave() and s.level == level:
+            self._phase_end(timeout)
+            if s.in_wave and not s.over:
+                self.stuck = "arena"
+                return False
+        return True
 
 
 def start_match(game, player: int = 1) -> Match:

@@ -6,7 +6,7 @@ static BOOL CALLBACK each(HWND w, LPARAM p) {
     char title[256] = "", cls[256] = "";
     GetWindowTextA(w, title, sizeof title);
     GetClassNameA(w, cls, sizeof cls);
-    if (!IsWindowVisible(w)) return TRUE;
+    /* окно может быть скрыто (W3SIM_QUIET=2: игра не показывает окно на рабочем столе) */
     printf("window %p class='%s' title='%s'\n", (void *)w, cls, title);
     if (strstr(title, "Warcraft") || strstr(cls, "Warcraft")) {
         int n = (int)p, i;
