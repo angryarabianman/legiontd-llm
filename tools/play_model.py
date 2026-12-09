@@ -89,7 +89,7 @@ class ModelBot(bots.Bot):
         """Ход по одному действию: модель пишет действие (токены только нужного вида, для BUILD — только юниты
         из набора волны), недопустимое по ltd.offline отбрасывается, и модель пишет другое. Ход кончается на GO,
         после MAX_ACTS действий или MAX_REJECTS отказов подряд."""
-        ids = tokens.ids(prefix)[-(self.model.block - 200):]
+        ids = tokens.ids(tokens.window(prefix, self.model.block - 200))
         rolled = [f"U_{code}" for code, n in state["roll"]]
         actions: list[list] = []
         rejects = 0
@@ -122,7 +122,7 @@ def one_game(args, model, device, k: int) -> dict:
         bot = bots.RandomBot(rng)
     else:
         bot = ModelBot(model, device, None if args.goal < 0 else args.goal, args.temperature, args.seed + k, not args.raw)
-    with legion_game(mega_setup(arena=not args.no_arena), name=slot, timeout=120) as g:
+    with legion_game(mega_setup(arena=not args.no_arena, mercs=args.mercs), name=slot, timeout=120) as g:
         m = start_match(g)
         rec = record.Recorder(m)
         rec.game["bot"] = bot.name
@@ -152,6 +152,7 @@ def main() -> int:
     ap.add_argument("--out", default="")
     ap.add_argument("--name", default="pm")
     ap.add_argument("--no-arena", action="store_true")  # без арены после волн 10 и 20
+    ap.add_argument("--mercs", type=float, default=0.0)  # случайные наёмники с волной (масштаб суммы)
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     model, device = None, "cpu"

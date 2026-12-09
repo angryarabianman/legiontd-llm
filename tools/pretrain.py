@@ -107,7 +107,9 @@ def load_games(patterns: list[str]) -> list[dict]:
 
 def encode(game: dict, rng: random.Random | None, goal_drop: float, block: int) -> list[int]:
     goals = True if rng is None else [rng.random() >= goal_drop for _ in game["pauses"]]
-    return tokens.ids(tokens.encode(game, goals))[:block]
+    toks = tokens.encode(game, goals)
+    # партия длиннее окна: при обучении — случайный кусок с начала паузы, при оценке — начало партии
+    return tokens.ids(tokens.window(toks, block, rng) if rng is not None else toks[:block])
 
 
 def batch_of(games: list[dict], rng: random.Random | None, goal_drop: float, block: int, device) -> torch.Tensor:
@@ -130,7 +132,7 @@ def loss_of(model: GPT, ids: torch.Tensor) -> torch.Tensor:
 def generate(model: GPT, prefix: list[str], stop: set[str], limit: int, device, temperature: float = 0.0,
              rng: torch.Generator | None = None) -> list[str]:
     """Дописать токены после `prefix` до одного из `stop` (он входит в ответ) или до `limit` штук."""
-    ids = tokens.ids(prefix)[-(model.block - limit):]
+    ids = tokens.ids(tokens.window(prefix, model.block - limit))
     out: list[str] = []
     for _ in range(limit):
         # добивка PAD до длины, кратной 64: внимание причинное, ответ на позиции len-1 от неё не зависит
@@ -158,7 +160,8 @@ def evaluate(model: GPT, val: list[dict], device, block: int, samples: int, seed
     model.eval()
     losses = [float(loss_of(model, batch_of(val[i:i + 16], None, 0.0, block, device))) for i in range(0, len(val), 16)]
     rng = random.Random(seed)
-    pauses = [(g, i) for g in val for i in range(len(g["pauses"]))]
+    # итог волны и ход меряются только на настоящих партиях; в loss входят все виды последовательностей
+    pauses = [(g, i) for g in val if g.get("kind", "game") == "game" for i in range(len(g["pauses"]))]
     rng.shuffle(pauses)
     pauses = pauses[:samples]
     # итог волны: пауза без цели, настоящий ход, модель пишет KILLS n LEAKS n
@@ -176,7 +179,7 @@ def evaluate(model: GPT, val: list[dict], device, block: int, samples: int, seed
         if "LEAKS" in got:
             digits = [t[1:] for t in got[got.index("LEAKS") + 1:] if t[:1] == "D" and t[1:].isdigit()]
             leaks = int("".join(digits)) if digits else -1
-        extra = s.get("extra", 0)
+        extra = s.get("extra", 0) + sum(n for _, n in w.get("sent", ()))
         want = tokens.goal_of(s["wave"], w["leaks"], extra)
         truth.append((w["leaks"], want))
         exact += leaks == w["leaks"]
@@ -224,7 +227,7 @@ def main() -> int:
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--dropout", type=float, default=0.1)
-    ap.add_argument("--block", type=int, default=1536)  # партия в 10 волн — около 1000 токенов
+    ap.add_argument("--block", type=int, default=4096)  # партия до волны 24–25 входит целиком, длиннее — режется по паузам (tokens.window)
     ap.add_argument("--goal-drop", type=float, default=0.3)
     ap.add_argument("--eval-every", type=float, default=1.0)  # в эпохах
     ap.add_argument("--eval-samples", type=int, default=300)

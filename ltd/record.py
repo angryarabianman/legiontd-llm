@@ -14,6 +14,8 @@
 "ph" — один набор на партию. Набор лежит в состоянии каждой паузы: "roll": [[код, сколько можно построить] × 6].
 Пауза:  {"state": {...}, "actions": [{"a": [имя, аргументы...], "ok", "reason", "gold", "lumber"}],
          "wave": {"level", "seconds", "kills", "leaks", "gold", "king": [до, после], "over"}}.
+В "wave" бывает "sent": [[код наёмника, сколько], ...] — наёмники, вышедшие на игрока вместе с волной
+(mega_setup(mercs=...)); в состоянии паузы их нет: до старта волны их не видно.
 Действия: ["build", код, столбец, ряд], ["upgrade", столбец, ряд, код], ["sell", столбец, ряд],
 ["worker"], ["research", "food" | "lumber_1" | "lumber_2"], ["king", код], ["merc", код].
 """
@@ -81,7 +83,8 @@ class Recorder:
         self.game["pauses"].append({
             "state": self._state, "actions": actions,
             "wave": {"level": rep.level, "seconds": round(rep.seconds, 1), "kills": rep.kills, "leaks": rep.leaks,
-                     "gold": rep.gold, "king": list(rep.king_hp), "over": rep.over},
+                     "gold": rep.gold, "king": list(rep.king_hp), "over": rep.over}
+                    | ({"sent": [list(x) for x in rep.sent]} if rep.sent else {}),
         })
         if arena and rep.level in ARENA_AFTER and not m.state.over and not m.stuck:
             gold = m.gold

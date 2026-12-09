@@ -23,6 +23,18 @@
   связи «цель -> ход»; при игре подставляется нужная цель (обычно G0). Стоит после состояния, перед ACT.
 - CUT — запись оборвана (партия не доиграна).
 
+Три вида последовательностей различаются первым токеном (поле "kind" записи; дописано 2026-12-09):
+
+- GAME — настоящая партия (kind нет или "game"), формат выше.
+- SYN — данные о допустимости без игры (kind "syn", tools/gen_legal.py): цепочка пауз «состояние, ход», после GO
+  итога волны нет, сразу следующая пауза; цели GOAL нет. Конец — CUT.
+- LAB — бои на случайных полях (kind "lab", tools/lab.py): паузы между собой не связаны (волна, поле и золото
+  каждой заданы заново), в остальном пауза как в партии: состояние, цель, ход (случайный допустимый), итог
+  волны из игры. Конец — CUT.
+
+После GO перед KILLS может стоять SENT { u n } — наёмники, вышедшие на игрока вместе с волной (юнит и число
+штук): их не видно до старта волны, поэтому они в итоге, а не в состоянии.
+
 Словарь фиксирован данными карты (ltd/data/mega.json): порядок токенов менять нельзя, только дописывать в конец.
 """
 
@@ -47,6 +59,13 @@ _WAVE_COUNT = {w["level"]: w["count"] for w in DATA["waves"]}
 
 # дописано в конец 2026-12-06 (порядок прежних токенов не менялся)
 VOCAB: list[str] = SPECIAL + FIELDS + VERBS + DIGITS + COLS + ROWS + UNIT_TOKENS + ["GOAL"] + GOALS
+# дописано в конец 2026-12-09: виды последовательностей (SYN, LAB) и наёмники в итоге волны (SENT).
+# Модели, обученные на 328 токенах (runs/final), по-прежнему работают: в настоящих партиях без наёмников
+# новых токенов нет; новая модель учится с нуля на 331 токене.
+VOCAB += ["SYN", "LAB", "SENT"]
+OLD_VOCAB = 328  # размер словаря до 2026-12-09
+KINDS = {"game": "GAME", "syn": "SYN", "lab": "LAB"}
+_KINDS_BACK = {v: k for k, v in KINDS.items()}
 ID = {t: i for i, t in enumerate(VOCAB)}
 assert len(ID) == len(VOCAB)
 
@@ -59,6 +78,12 @@ def goal_of(level: int, leaks: int, extra: int = 0) -> int:
     """Номер цели 0..4 по итогу волны: какая доля её крипов пропущена."""
     share = leaks / max(1, _WAVE_COUNT.get(level, 1) + extra)
     return next((i for i, top in enumerate(GOAL_SHARES) if share <= top), len(GOAL_SHARES))
+
+
+def pause_goal(pause: dict) -> int:
+    """Цель паузы по её итогу. Наёмники, вышедшие с волной, считаются её крипами."""
+    s, w = pause["state"], pause["wave"]
+    return goal_of(s["wave"], w["leaks"], s.get("extra", 0) + sum(n for _, n in w.get("sent", ())))
 
 
 def _num(n: int) -> list[str]:
@@ -111,15 +136,23 @@ def encode(game: dict, goals=True) -> list[str]:
     """Партия в токены. `goals` — писать перед каждым ходом цель, взятую из итога его волны: True / False для
     всей партии или список по паузам (при обучении часть целей убирают, чтобы модель умела ходить и предсказывать
     итог и без подсказки)."""
-    out = ["GAME", game["mode"].upper()]
+    kind = game.get("kind", "game")
+    out = [KINDS[kind], game["mode"].upper()]
     for i, p in enumerate(game["pauses"]):
         s, w = p["state"], p["wave"]
-        with_goal = goals if isinstance(goals, bool) else goals[i]
-        out += encode_state(s, goal_of(s["wave"], w["leaks"], s.get("extra", 0)) if with_goal else None)
+        with_goal = kind != "syn" and (goals if isinstance(goals, bool) else goals[i])
+        out += encode_state(s, pause_goal(p) if with_goal else None)
         for a in p["actions"]:
             if a["ok"]:
                 out += encode_action(a["a"])
-        out += ["GO", "KILLS", *_num(w["kills"]), "LEAKS", *_num(w["leaks"]), "GAIN", *_num(w["gold"]),
+        out.append("GO")
+        if kind == "syn":
+            continue  # данные о допустимости: итога волны нет
+        if w.get("sent"):
+            out.append("SENT")
+            for code, n in w["sent"]:
+                out += [f"U_{code}", *_num(n)]
+        out += ["KILLS", *_num(w["kills"]), "LEAKS", *_num(w["leaks"]), "GAIN", *_num(w["gold"]),
                 "KING", *_num(w["king"][1])]
     winner = game.get("winner")
     out.append("CUT" if winner is None else "WIN" if winner == 8 else "LOSE")
@@ -207,11 +240,15 @@ def decode_actions(tokens) -> list[list]:
 def decode(tokens) -> dict:
     """Токены партии -> запись в том же виде, что у ltd.record (только поля, которые есть в токенах)."""
     r = _Reader(tokens)
-    r.take("GAME")
+    kind = _KINDS_BACK.get(r.take())
+    if kind is None:
+        raise FormatError("позиция 0: ожидался вид последовательности GAME, SYN или LAB")
     mode = r.take()
     if mode not in ("PR", "PH"):
         raise FormatError(f"позиция 1: ожидался режим PR или PH, а там {mode}")
     game = {"mode": mode.lower(), "pauses": [], "winner": None}
+    if kind != "game":
+        game["kind"] = kind
     while r.peek() == "WAVE":
         v = [r.field(tag) for tag in _STATE_FIELDS]
         state = {"wave": v[0], "gold": v[1], "lumber": v[2], "food": [v[3], v[4]], "income": v[5], "king": v[6],
@@ -237,8 +274,18 @@ def decode(tokens) -> dict:
         r.take("ACT")
         actions = _read_actions(r)
         r.take("GO")
+        if kind == "syn":
+            game["pauses"].append({"state": state, "actions": actions, "wave": None})
+            continue
+        sent = []
+        if r.peek() == "SENT":
+            r.take()
+            while r.peek().startswith("U_"):
+                sent.append([r.unit(), r.num()])
         wave = {"level": state["wave"], "kills": r.field("KILLS"), "leaks": r.field("LEAKS"), "gold": r.field("GAIN"),
                 "king": [state["king"], r.field("KING")]}
+        if sent:
+            wave["sent"] = sent
         game["pauses"].append({"state": state, "actions": actions, "wave": wave})
     end = r.take()
     if end not in ("WIN", "LOSE", "CUT") or r.peek():
@@ -254,11 +301,35 @@ def reduced(game: dict) -> dict:
         s, w = p["state"], p["wave"]
         state = {k: s[k] for k in ("wave", "gold", "lumber", "food", "income", "king", "workers", "lumber_level")}
         state |= {"roll": [c for c, _ in s["roll"]], "extra": s.get("extra", 0), "board": sorted(s["board"]), "incoming": list(s.get("incoming", ()))}
-        pauses.append({"state": state, "actions": [a["a"] for a in p["actions"] if a["ok"]],
-                       "wave": {"level": s["wave"], "kills": w["kills"], "leaks": w["leaks"], "gold": max(0, w["gold"]),
-                                "king": [s["king"], w["king"][1]]}})
+        wave = None
+        if game.get("kind") != "syn":
+            wave = {"level": s["wave"], "kills": w["kills"], "leaks": w["leaks"], "gold": max(0, w["gold"]),
+                    "king": [s["king"], w["king"][1]]}
+            if w.get("sent"):
+                wave["sent"] = [list(x) for x in w["sent"]]
+        pauses.append({"state": state, "actions": [a["a"] for a in p["actions"] if a["ok"]], "wave": wave})
     winner = game.get("winner")
-    return {"mode": game["mode"], "pauses": pauses, "winner": winner if winner in (8, None) else 9}
+    out = {"mode": game["mode"], "pauses": pauses, "winner": winner if winner in (8, None) else 9}
+    if game.get("kind", "game") != "game":
+        out["kind"] = game["kind"]
+    return out
+
+
+def window(toks: list[str], limit: int, rng=None) -> list[str]:
+    """Кусок последовательности не длиннее `limit` токенов: первые два токена (вид и режим) и паузы подряд, начиная
+    с начала одной из них (WAVE). Без `rng` — хвост: как можно больше последних пауз (так режется история при игре);
+    с `rng` — случайный такой кусок (так режутся длинные партии при обучении). Короткая последовательность — целиком."""
+    if len(toks) <= limit:
+        return list(toks)
+    starts = [i for i, t in enumerate(toks) if t == "WAVE"]
+    room = limit - 2
+    fit = [i for i in starts if len(toks) - i <= room]  # с этих пауз хвост помещается целиком
+    if not fit:  # последняя пауза длиннее окна: остаётся её конец
+        return toks[:2] + toks[-room:]
+    if rng is None:
+        return toks[:2] + toks[fit[0]:]
+    i = rng.choice([j for j in starts if j <= fit[0]])
+    return toks[:2] + toks[i:i + room]
 
 
 def replay_board(board: list[list], actions: list[list]) -> list[list]:
@@ -278,4 +349,4 @@ def replay_board(board: list[list], actions: list[list]) -> list[list]:
 
 
 __all__ = ["VOCAB", "ID", "encode", "encode_state", "encode_action", "decode", "decode_actions", "ids", "reduced",
-           "replay_board", "goal_of", "GOALS", "FormatError", "DATA"]
+           "replay_board", "goal_of", "GOALS", "FormatError", "DATA", "KINDS", "OLD_VOCAB", "pause_goal", "window"]

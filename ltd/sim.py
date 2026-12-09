@@ -131,6 +131,7 @@ class LegionSetup(GameSetup):
     pjass: bool = True
     extra: ExtraJass | None = None  # свой JASS рядом с обвязкой (для Mega — ltd.mega.STATE_JASS)
     arena: bool = True  # карта проводит арену после волн 10 и 20 (False — отключена правкой, см. ltd.mega)
+    mercs: float = 0.0  # масштаб суммы случайных наёмников вместе с волной (0 — без них, см. ltd.mega)
 
     def __post_init__(self):
         self.map = str(self.map if Path(self.map).exists() else DEFAULT_MAP)
@@ -161,7 +162,8 @@ class LegionSetup(GameSetup):
         jass = hashlib.sha1(repr(self.extra).encode()).hexdigest()[:8] if self.extra else ""
         if self.patch is not None:  # текст правки скрипта тоже в ключе: иначе после её изменения берётся старая карта
             import inspect
-            jass += hashlib.sha1(inspect.getsource(self.patch).encode()).hexdigest()[:8]
+            source = getattr(self.patch, "source", None) or inspect.getsource(self.patch)  # у цепочки правок — тексты всех
+            jass += hashlib.sha1(source.encode()).hexdigest()[:8]
         extra = f"ltd:{jass}:{self.seed}:{self.patch_tag}:{self.agent_slot}:{self.agent_player}:{tuple(self.computer_slots)}:{Path(self.map).stat().st_size}"
         return hashlib.sha1((base + extra).encode()).hexdigest()[:12]
 

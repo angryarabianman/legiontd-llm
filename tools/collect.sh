@@ -3,6 +3,7 @@
 # за 10 минут не прибавилось ни одной партии.
 #   nohup tools/collect.sh [копий] > runs/collect.out 2>&1 &
 # Переменные: WAVES (волн в партии, по умолчанию 10), NO_ARENA=1 (без арены после волн 10 и 20),
+# MERCS (случайные наёмники вместе с волной: масштаб суммы, например MERCS=1; по умолчанию без них),
 # CORPUS (файл корпуса, по умолчанию runs/corpus.jsonl). Сбор на 20 волн:
 #   WAVES=20 NO_ARENA=1 CORPUS=runs/corpus20.jsonl nohup tools/collect.sh 8 > runs/collect20.out 2>&1 &
 # Остановить: pkill -f collect.sh; pkill -f "run_bot.py mix"
@@ -14,6 +15,7 @@ OUT=${CORPUS:-$R/runs/corpus.jsonl}
 case "$OUT" in /*) ;; *) OUT=$R/$OUT ;; esac
 EXTRA="--waves ${WAVES:-10}"
 [ "${NO_ARENA:-0}" = 1 ] && EXTRA="$EXTRA --no-arena"
+[ -n "${MERCS:-}" ] && [ "${MERCS}" != 0 ] && EXTRA="$EXTRA --mercs $MERCS"
 mkdir -p "$R/runs"
 count() { [ -f "$OUT" ] && wc -l < "$OUT" | tr -d ' ' || echo 0; }
 cd "$W" || exit 1

@@ -18,10 +18,11 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from warcraftsim.protocol import Build, EventKind, ImmediateOrder, Observation, UnitFlags, fourcc, rawcode
+from warcraftsim.protocol import (Build, EventKind, ImmediateOrder, Observation, SetResources, UnitFlags, fourcc,
+                                  rawcode)
 
 from .lane import CELL, LANES, PROPHET, Lane
-from .mega import EV_ECON, EV_LEAKS, EV_LEVEL, EV_ROLL, EV_WINNER
+from .mega import EV_ECON, EV_LEAKS, EV_LEVEL, EV_MERCS, EV_ROLL, EV_WINNER, LAB_BOX
 
 DATA = json.loads((Path(__file__).parent / "data" / "mega.json").read_text(encoding="utf-8"))
 UNITS: dict[str, dict] = DATA["units"]
@@ -67,6 +68,7 @@ class State:
     kills: int = 0
     rolled: dict[int, str | None] = field(default_factory=dict)  # уровень 1–6 -> код выпавшего юнита
     left: dict[int, int] = field(default_factory=dict)  # уровень 1–6 -> сколько его ещё можно построить (999 — сколько угодно)
+    sent: dict[int, list] = field(default_factory=dict)  # волна -> [[код наёмника, сколько вышло с волной], ...]
 
 
 @dataclass(frozen=True)
@@ -78,6 +80,7 @@ class WaveReport:
     gold: int  # изменение золота от начала волны до её конца (награды и доход)
     king_hp: tuple[int, int]  # здоровье своего короля до и после
     over: bool
+    sent: tuple = ()  # наёмники, вышедшие на игрока вместе с волной: ((код, сколько), ...); см. mega_setup(mercs=...)
 
 
 def _logged(name: str):
@@ -127,6 +130,8 @@ class Match:
                 s.over, s.winner = True, e.a
             elif e.kind == EV_LEAKS and e.a == self.player:
                 s.leaks, s.kills = e.b, e.c
+            elif e.kind == EV_MERCS:
+                s.sent.setdefault(e.a, []).append([rawcode(e.b), e.c])
             elif e.kind == EventKind.TRAIN_FINISH and e.a in self.queue:
                 self.queue[e.a] = max(0, self.queue[e.a] - 1)
                 if rawcode(e.c) == WORKER:
@@ -262,6 +267,17 @@ class Match:
             self.step()
         return None
 
+    # --- «лаборатория» (mega_setup(lab=True)): партия под управлением из Python
+
+    any_unit = False  # строить можно любого юнита пророка, набор волны не проверяется (после lab(LAB_ALLOW))
+
+    def lab(self, command: int, arg: int = 0) -> None:
+        """Команда блоку LTD_Lab (ltd.mega: LAB_LEVEL, LAB_PAUSE, LAB_START, LAB_HEAL, LAB_FOOD, LAB_ALLOW, LAB_CLEAR) и шаг игры."""
+        self.step([SetResources(LAB_BOX, command, arg)])
+
+    def set_resources(self, gold: int, lumber: int) -> None:
+        self.step([SetResources(self.player, gold, lumber)])
+
     # --- действия с бойцами
 
     def can_build(self, code: str, col: int, row: int) -> str:
@@ -270,10 +286,11 @@ class Match:
             return self._phase()
         if (col, row) not in self.lane:
             return "bad_cell"
-        if code not in self.rolled():
-            return "not_rolled"
-        if self.left(code) <= 0:
-            return "used_up"
+        if not self.any_unit:
+            if code not in self.rolled():
+                return "not_rolled"
+            if self.left(code) <= 0:
+                return "used_up"
         if UNITS[code]["attach"]:  # насадка ставится на своего достроенного бойца без насадки
             host = self.fighters().get((col, row))
             if host is None:
@@ -481,13 +498,15 @@ class Match:
             self.step()
         return False
 
-    def _phase_end(self, timeout: float) -> None:
+    def _phase_end(self, timeout: float, on_step=None) -> None:
         """Дождаться конца идущей волны (или арены) и начала следующей паузы."""
         s = self.state
         for _ in range(int(timeout / self.dt) + 1):
             if s.over or not s.in_wave:
                 break
             self.step()
+            if on_step:
+                on_step()
         # награда за волну и доход начисляются через 3 с после её конца, тогда же карта запускает отсчёт
         # до следующей волны: ждём его (с запасом: при шаге игры меньше 0,5 с ожидания карты растягиваются)
         for _ in range(int(90 / self.dt)):
@@ -506,16 +525,17 @@ class Match:
 
     stuck = ""  # "wave" — волна не кончилась за отведённое время, "arena" — арена не кончилась; иначе ""
 
-    def play_wave(self, timeout: float = 600.0) -> WaveReport:
-        """Дождаться начала волны и её конца; вернуть итог. Арену после волн 10 и 20 проходит `pass_arena`."""
+    def play_wave(self, timeout: float = 600.0, on_step=None) -> WaveReport:
+        """Дождаться начала волны и её конца; вернуть итог. Арену после волн 10 и 20 проходит `pass_arena`.
+        `on_step` вызывается после каждого шага игры, пока идёт волна (нужен «лаборатории»)."""
         self.wait_wave()
         s = self.state
         level, t0, leaks0, kills0, gold0, hp0 = s.level, self.seconds, s.leaks, s.kills, self.gold, self.king_hp()
-        self._phase_end(timeout)
+        self._phase_end(timeout, on_step)
         if s.in_wave and not s.over:
             self.stuck = "wave"
         return WaveReport(level, self.seconds - t0, s.leaks - leaks0, s.kills - kills0, self.gold - gold0,
-                          (hp0, self.king_hp()), s.over)
+                          (hp0, self.king_hp()), s.over, tuple((c, n) for c, n in s.sent.get(level, ())))
 
 
     def pass_arena(self, timeout: float = 600.0) -> bool:

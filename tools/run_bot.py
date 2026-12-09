@@ -2,7 +2,10 @@
 """Партии ботов с записью в .jsonl.
 
     cd ~/Projects/warcraftsim && .venv/bin/python ~/Projects/legiontd-llm/tools/run_bot.py random|table|search
-        [--games N] [--parallel K] [--out файл.jsonl] [--seed S] [--margin M] [--waves W]
+        [--games N] [--parallel K] [--out файл.jsonl] [--seed S] [--margin M] [--waves W] [--no-arena] [--mercs X]
+
+--mercs X — вместе с каждой волной на игрока выходят случайные наёмники, как от противника (X — масштаб суммы,
+1 — обычная; см. ltd.mega.mega_setup). Они пишутся в итог волны ("sent").
 
 По умолчанию партия обрывается после 10 волн (--waves 31 — вся партия).
 
@@ -64,10 +67,11 @@ def one_game(args, i: int, slot: str) -> dict:
     def on_wave(m, rep):
         if args.verbose:
             army = sum(UNITS[c]["value"] for _, c in m.fighters().values())
+            sent = ", наёмники: " + " ".join(f"{UNITS[c]['name']}×{n}" for c, n in rep.sent) if rep.sent else ""
             say(f"[{slot}] волна {rep.level:2d}: убито {rep.kills:3d}, пропущено {rep.leaks:3d}, золото {rep.gold:+5d}, "
-                f"доход {m.state.income:3d}, армия {army:5d}, рабочих {m.workers()}, король {rep.king_hp[1]}")
+                f"доход {m.state.income:3d}, армия {army:5d}, рабочих {m.workers()}, король {rep.king_hp[1]}{sent}")
 
-    setup = mega_setup(seed=seed, arena=not args.no_arena)
+    setup = mega_setup(seed=seed, arena=not args.no_arena, mercs=args.mercs)
     try:
         with legion_game(setup, name=slot, timeout=120) as g:
             game = bots.play(start_match(g), bot, args.waves, on_wave)
@@ -77,6 +81,8 @@ def one_game(args, i: int, slot: str) -> dict:
     game["seed"] = seed
     if args.no_arena:
         game["arena"] = False
+    if args.mercs:
+        game["mercs"] = args.mercs
     if isinstance(bot, bots.TableBot):
         game["bot_params"] = {"margin": round(bot.margin, 2), "greed": bot.greed, "noise": bot.noise, "front": bot.front}
     return game
@@ -84,7 +90,7 @@ def one_game(args, i: int, slot: str) -> dict:
 
 def search(args, i: int) -> dict:
     seed = args.seed + i if args.seed else random.randrange(1, 1 << 30)
-    setup = mega_setup(seed=seed, arena=not args.no_arena)
+    setup = mega_setup(seed=seed, arena=not args.no_arena, mercs=args.mercs)
     names = [f"{args.name}{k}" for k in range(args.parallel)]
 
     def on_wave(game, alts, pick):
@@ -93,7 +99,7 @@ def search(args, i: int) -> dict:
             + "кандидаты: " + ", ".join(f"{a['bot']} −{a['wave']['leaks']}" for a in alts))
 
     try:
-        game = bots.search_game(lambda name: legion_game(mega_setup(seed=seed, arena=not args.no_arena), name=name, timeout=120), names,
+        game = bots.search_game(lambda name: legion_game(mega_setup(seed=seed, arena=not args.no_arena, mercs=args.mercs), name=name, timeout=120), names,
                                 random.Random(seed), max_waves=args.waves, on_wave=on_wave)
     finally:
         setup.ensure_map().unlink(missing_ok=True)  # карта с этим зерном больше не нужна
@@ -113,6 +119,7 @@ def main() -> int:
     ap.add_argument("--waves", type=int, default=10)  # решено 2026-12-06: пока играем первые 10 волн
     ap.add_argument("--name", default="bot")
     ap.add_argument("--no-arena", action="store_true")  # без арены после волн 10 и 20 (см. ltd.mega.mega_setup)
+    ap.add_argument("--mercs", type=float, default=0.0)  # случайные наёмники с волной: масштаб суммы (0 — без них)
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args()
     t0, games = time.time(), []
